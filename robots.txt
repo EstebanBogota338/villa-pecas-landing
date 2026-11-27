@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://estebanbogota338.github.io/villa-pecas-landing/sitemap.xml
