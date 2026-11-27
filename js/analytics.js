@@ -67,11 +67,15 @@
         document.documentElement.classList.toggle('has-banner', !!(banner && !banner.hidden));
     }
 
+    /* Sin ID de medición no hay etiqueta que consentir: pedir permiso solo
+       añade fricción y tapa la banda de tarifa en la primera visita. */
+    var hasGaId = GA_MEASUREMENT_ID.indexOf('XXXX') === -1;
+
     var stored = readConsent();
 
     if (stored === 'granted') {
         loadAnalytics();
-    } else if (stored !== 'denied' && banner) {
+    } else if (hasGaId && stored !== 'denied' && banner) {
         banner.hidden = false;
         document.addEventListener('keydown', onKeydown);
         syncBannerState();
