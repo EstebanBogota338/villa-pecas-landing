@@ -2123,3 +2123,61 @@ input:focus-visible,
 .footer-tel-link:hover {
     color: var(--gold);
 }
+
+/* ==========================================================
+   GALERIA: ampliacion
+========================================================== */
+
+.gallery-zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.gallery-zoom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.lightbox {
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    margin: auto;               /* el reset global (* { margin: 0 }) anula el centrado nativo del <dialog> */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background: rgba(17, 29, 22, 0.92);
+}
+
+.lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    border-radius: 4px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--cream);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cream);
+    font-size: 1.4rem;
+    cursor: pointer;
+}

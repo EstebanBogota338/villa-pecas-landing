@@ -156,4 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navToggle) navToggle.checked = false;
     });
 
+
+    /* =========================================================
+       Ampliacion de la galeria
+       - <dialog> nativo: Esc y el foco de vuelta al boton son gratis
+       - un solo listener delegado sirve para las 7 fotos
+    ========================================================== */
+    const lightbox = document.getElementById('lightbox');
+
+    if (lightbox && typeof lightbox.showModal === 'function') {
+
+        document.addEventListener('click', (event) => {
+            const zoom = event.target.closest('.gallery-zoom');
+            if (!zoom) return;
+
+            const image = lightbox.querySelector('img');
+            const source = zoom.querySelector('img');
+
+            image.src = zoom.dataset.full || source.src;
+            image.alt = source.alt;
+            lightbox.showModal();
+        });
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) lightbox.close();
+        });
+
+        lightbox.querySelector('.lightbox-close').addEventListener('click', () => {
+            lightbox.close();
+        });
+
+    }
+
+
 });

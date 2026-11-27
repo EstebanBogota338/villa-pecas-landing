@@ -808,38 +808,74 @@
 
                 <!-- 1 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="1 of 7">
-                    <img src="../assets/optimizado/TurcGal.webp" decoding="async" alt="Panoramic view of the valley and pool from the steam room at Villa Pecas">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/TurcGal.webp"
+                            aria-label="Enlarge photo: valley view from the steam room">
+                        <img src="../assets/optimizado/TurcGal.webp" decoding="async"
+                             alt="Panoramic view of the valley and pool from the steam room at Villa Pecas">
+                    </button>
                 </div>
 
                 <!-- 2 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="2 of 7">
-                    <img src="../assets/optimizado/PiscGal.webp" decoding="async" alt="Villa Pecas pool with open views of the landscape">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/PiscGal.webp"
+                            aria-label="Enlarge photo: the pool">
+                        <img src="../assets/optimizado/PiscGal.webp" decoding="async"
+                             alt="Villa Pecas pool with open views of the landscape">
+                    </button>
                 </div>
 
                 <!-- 3 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="3 of 7">
-                    <img src="../assets/optimizado/BBQGal.webp" loading="lazy" decoding="async" alt="Meat on the grill at the Villa Pecas BBQ area">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/SHumedGal.webp"
+                            aria-label="Enlarge photo: the terrace with valley views">
+                        <img src="../assets/optimizado/SHumedGal.webp" loading="lazy" decoding="async"
+                             alt="Villa Pecas terrace with panoramic valley views">
+                    </button>
                 </div>
 
                 <!-- 4 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="4 of 7">
-                    <img src="../assets/optimizado/SHumedGal.webp" loading="lazy" decoding="async" alt="Villa Pecas terrace with panoramic valley views">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/BBQGal.webp"
+                            aria-label="Enlarge photo: the BBQ area">
+                        <img src="../assets/optimizado/BBQGal.webp" loading="lazy" decoding="async"
+                             alt="Meat on the grill at the Villa Pecas BBQ area">
+                    </button>
                 </div>
 
                 <!-- 5 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="5 of 7">
-                    <img src="../assets/optimizado/CocGal.webp" loading="lazy" decoding="async" alt="Fully equipped kitchen at Villa Pecas with bar and high stools">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/CocGal.webp"
+                            aria-label="Enlarge photo: the full kitchen">
+                        <img src="../assets/optimizado/CocGal.webp" loading="lazy" decoding="async"
+                             alt="Fully equipped kitchen at Villa Pecas with bar and high stools">
+                    </button>
                 </div>
 
                 <!-- 6 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="6 of 7">
-                    <img src="../assets/optimizado/SSecaGal.webp" loading="lazy" decoding="async" alt="Living room with TV at Villa Pecas">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/SSecaGal.webp"
+                            aria-label="Enlarge photo: the living room">
+                        <img src="../assets/optimizado/SSecaGal.webp" loading="lazy" decoding="async"
+                             alt="Living room with TV at Villa Pecas">
+                    </button>
                 </div>
 
                 <!-- 7 -->
                 <div class="gallery-slide" role="group" aria-roledescription="slide" aria-label="7 of 7">
-                    <img src="../assets/optimizado/ParqGal.webp" loading="lazy" decoding="async" alt="Private parking at Villa Pecas">
+                    <button type="button" class="gallery-zoom"
+                            data-full="../assets/optimizado/ParqGal.webp"
+                            aria-label="Enlarge photo: the parking area">
+                        <img src="../assets/optimizado/ParqGal.webp" loading="lazy" decoding="async"
+                             alt="Private parking at Villa Pecas">
+                    </button>
                 </div>
+
 
             </div>
 
@@ -858,6 +894,11 @@
             </div>
 
         </div>
+
+        <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+            <img alt="Enlarged photo of Villa Pecas">
+            <button type="button" class="lightbox-close" aria-label="Close">×</button>
+        </dialog>
 
     </div>
 
