@@ -2108,3 +2108,18 @@ input:focus-visible,
         bottom: 96px;
     }
 }
+
+.footer-tel-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;           /* área táctil mínima */
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-tel-link:hover {
+    color: var(--gold);
+}
