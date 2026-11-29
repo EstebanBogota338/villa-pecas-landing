@@ -167,11 +167,14 @@ def main() -> int:
         check(not sin_alt, "8", f"{rel}: {len(sin_alt)} <img> sin alt")
 
         # -------------------------------------------------------------- enlaces
+        # El menu y el footer deben rotular igual la misma seccion. La etiqueta
+        # de inicio depende del idioma: compararla contra "INICIO" en la pagina
+        # inglesa marcaba un fallo inexistente.
+        home = "INICIO" if lang == "es" else "HOME"
         nav = [norm(a.text_content()).upper() for a in doc.xpath("//*[contains(@class,'nav-menu')]//a")]
         foot = [norm(a.text_content()).upper() for a in doc.xpath("//*[contains(@class,'footer-navigation')]//a")]
-        check(all(t in nav for t in ["INICIO"]) and all(
-            t in foot for t in nav if t), "2.7",
-            f"{rel}: navbar y footer no comparten etiquetas ({nav} vs {foot})")
+        check(home in nav and all(t in foot for t in nav if t), "2.7",
+              f"{rel}: navbar {nav} vs footer {foot}")
 
     # ------------------------------------------------------------------- global
     for archivo, tarea in (("sitemap.xml", "2.1"), ("robots.txt", "2.2")):

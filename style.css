@@ -1582,7 +1582,7 @@ input:focus-visible,
     bottom: 16px;
     transform: translateX(-50%);
     z-index: 90;
-    width: min(680px, calc(100% - 32px));
+    width: min(480px, calc(100% - 32px));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2015,11 +2015,6 @@ input:focus-visible,
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
 }
 
-/* Mientras el aviso de cookies está abierto no se pisan */
-html.has-banner .mobile-bar {
-    display: none;
-}
-
 .mobile-bar-price {
     display: flex;
     flex-direction: column;
@@ -2103,4 +2098,86 @@ html.has-banner .mobile-bar {
 /* El letter-spacing del eyebrow separa los digitos: "22" se leia "2 2". */
 .hero-eyebrow-figure {
     letter-spacing: 0.05em;
+}
+
+/* El aviso se coloca ENCIMA de la barra fija: el CTA de reserva no se
+   mueve del pulgar ni desaparece. Solo aplica cuando el aviso está
+   abierto, que hoy nunca ocurre porque no hay ID de GA. */
+@media (max-width: 600px) {
+    html.has-banner .cookie-banner {
+        bottom: 96px;
+    }
+}
+
+.footer-tel-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;           /* área táctil mínima */
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-tel-link:hover {
+    color: var(--gold);
+}
+
+/* ==========================================================
+   GALERIA: ampliacion
+========================================================== */
+
+.gallery-zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.gallery-zoom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.lightbox {
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    margin: auto;               /* el reset global (* { margin: 0 }) anula el centrado nativo del <dialog> */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background: rgba(17, 29, 22, 0.92);
+}
+
+.lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    border-radius: 4px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--cream);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cream);
+    font-size: 1.4rem;
+    cursor: pointer;
 }
