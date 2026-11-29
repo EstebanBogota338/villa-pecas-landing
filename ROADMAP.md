@@ -4,12 +4,14 @@
 > Cada tarea indica archivos, cambio exacto y criterio de aceptación. Si algo no está aquí,
 > no se inventa: se anota en **§7 Datos pendientes** y se pregunta.
 
-Última actualización: **cierre de la Fase 1, 27/11/2026**. `main` = `f3c3d90`
-(merge `bf96572`) y **desplegado en GitHub Pages**: las tareas 1.1, 1.2, 1.3, 1.4,
-1.6 y 1.7 están en producción y verificadas contra el sitio publicado. La 1.5 se
-retiró y queda diferida a Fase 3.
+Última actualización: **cierre de la Fase 2, 29/11/2026**. `main` = `d377f2d` y
+**desplegado en GitHub Pages**. Fases 1 y 2 completas y verificadas contra el sitio
+publicado; gate en **48/48**. De la Fase 2 solo queda la tarea 2.3, bloqueada por
+assets del dueño. La 1.5 se retiró y sigue diferida a Fase 3.
 
-**Siguiente fase: Fase 2 — SEO y estructura (§4), seis tareas abiertas.**
+**Siguiente: Fase 3 — confianza y prueba social (§5), bloqueada por material real**
+(fotos, reseñas, RNT, ficha de Google). No hay más trabajo de código pendiente que no
+dependa de datos del dueño.
 
 Modelo confirmado por el dueño: **casa completa** (exclusiva), con equivalente por
 persona y negociación caso a caso para grupos menores de 22. **Sin mínimo de personas
@@ -474,8 +476,9 @@ abono o anticipo, política de cancelación, métodos de pago, mascotas, normas 
 **Estilos:** reutilizar el patrón visual del FAQ (fondo `--cream`, tipografía de display
 para `dt`, `--text` para `dd`). Sin JS. `dl`/`dt`/`dd` accesibles.
 
-- [ ] Añadir `<a href="#condiciones">Condiciones</a>` en la navegación del footer
-      (`.footer-navigation`), entre FAQ y Contacto, en los dos idiomas.
+- Al reintroducir el bloque en Fase 3, añadir también su enlace en la navegación del
+  footer (`.footer-navigation`), entre FAQ y Contacto, en los dos idiomas.
+  *(La primera versión se publicó con ese enlace y se retiró junto con la sección.)*
 
 **Criterio de aceptación:** bloque sin datos "pendientes" visibles, contraste AA,
 sin saltos en la jerarquía de encabezados (h2 dentro de la sección), y el enlace del
@@ -556,12 +559,18 @@ afirmaciones se sostienen con §0; el botón sigue apuntando a `#espacios`.
 
 ---
 
-## 4. FASE 2 — SEO y estructura (prioridad MEDIA)
+## 4. FASE 2 — SEO y estructura (prioridad MEDIA) — ✅ COMPLETA Y DESPLEGADA, SALVO 2.3
+
+> Estado: **cerrada** el 29/11/2026. Publicada en `main` (`d377f2d`) y verificada:
+> gate 48/48, sin desbordamiento horizontal a 360, 390, 768 y 1440 px, `sitemap.xml` y
+> `robots.txt` publicados, aviso de cookies inactivo mientras no haya ID de GA, galería
+> con ampliación nativa. **Solo queda la 2.3**, que no se puede hacer sin los assets.
+> No reabrir estas tareas sin un motivo nuevo.
 
 ### 2.1 `sitemap.xml`
 
 **Archivo nuevo:** `sitemap.xml` en la raíz.
-**Estado:** abierta
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d` (commit `ebd6108`).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -589,7 +598,7 @@ afirmaciones se sostienen con §0; el botón sigue apuntando a `#espacios`.
 > **No incluir `<lastmod>`** salvo que se genere automáticamente. Una fecha falsa o
 > desactualizada es peor que no ponerla.
 
-- [ ] Añadir `<link rel="sitemap" type="application/xml" href="/sitemap.xml">` en el
+- [x] Añadir `<link rel="sitemap" type="application/xml" href="/sitemap.xml">` en el
       `<head>` de las dos páginas.
 
 **Criterio:** el XML parsea, las 3 hreflang coinciden carácter por carácter con las del
@@ -600,7 +609,7 @@ afirmaciones se sostienen con §0; el botón sigue apuntando a `#espacios`.
 ### 2.2 `robots.txt`
 
 **Archivo nuevo:** `robots.txt` en la raíz.
-**Estado:** abierta
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d` (commit `4f87cc0`).
 
 ```
 User-agent: *
@@ -653,7 +662,7 @@ Si el dueño quiere publicar la dirección exacta, hay que cambiar también el F
 ### 2.4 `og-image` con marca y oferta
 
 **Archivos:** `assets/og-image.jpg`, `index.html`, `en/index.html`
-**Estado:** abierta (requiere generar el archivo)
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d`. La primera versión no se leía en la miniatura de 300 px y se corrigió en `1ab2432`: tres líneas grandes, tarifa en blanco y degradado más profundo, con contraste medido de 5,96:1 / 7,54:1 / 7,21:1.
 
 **Motivo:** hoy `assets/og-image.jpg` es la foto de la piscina sin logo, sin claim y sin
 tarifa. Es exactamente lo que ve el comprador cuando alguien le comparte el enlace por
@@ -672,10 +681,10 @@ WhatsApp o Instagram — el canal principal del negocio. Un enlace compartido ho
   3. `$1.320.000 / noche · hasta 22 personas` — Montserrat 500, ~30 px, `#D8C48C`.
 - Sin "Desde" (regla §2.8).
 
-- [ ] Sustituir `assets/og-image.jpg`.
-- [ ] Verificar que `og:image`, `og:image:width`, `og:image:height`, `og:image:alt` y
+- [x] Sustituir `assets/og-image.jpg`.
+- [x] Verificar que `og:image`, `og:image:width`, `og:image:height`, `og:image:alt` y
       `twitter:image` siguen apuntando a la ruta absoluta correcta.
-- [ ] Actualizar `og:image:alt`: `Villa Pecas: casa entera con piscina en Restrepo, Meta,
+- [x] Actualizar `og:image:alt`: `Villa Pecas: casa entera con piscina en Restrepo, Meta,
       hasta 22 personas`.
 
 **Criterio:** al pegar la URL en WhatsApp se ve el logo, el claim y la tarifa, legibles en
@@ -686,17 +695,17 @@ la miniatura de 300 px de ancho.
 ### 2.5 Galería: orden y ampliación
 
 **Archivos:** `index.html`, `en/index.html`, `js/main.js`, `style.css`
-**Estado:** abierta
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d` (commit `92e2e09`).
 
 **Motivo:** la galería muestra 7 fotos en un carrusel sin ampliación, sin leyenda y con
 una foto (parqueadero) que resta más de lo que suma. Es el único sitio donde el comprador
 puede "entrar" a la casa antes de reservar.
 
-- [ ] **Ordenar** los slides por capacidad de venta:
+- [x] **Ordenar** los slides por capacidad de venta:
       `TurcGal` → `PiscGal` → `SHumedGal` → `BBQGal` → `CocGal` → `SSecaGal` → `ParqGal`.
       (Hoy `BBQGal` va tercero y `SHumedGal` cuarto: intercambiarlos.)
-- [ ] Actualizar los `aria-label` de "n de 7" si cambia el orden.
-- [ ] **Ampliación con `<dialog>` nativo** — única excepción a la regla de "sin JS":
+- [x] Actualizar los `aria-label` de "n de 7" si cambia el orden.
+- [x] **Ampliación con `<dialog>` nativo** — única excepción a la regla de "sin JS":
 
 ```html
 <div class="gallery-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 7">
@@ -738,7 +747,7 @@ correcto; `scrollWidth == clientWidth` a 360 px.
 ### 2.6 El aviso de cookies no puede tapar el precio
 
 **Archivos:** `js/analytics.js`, `style.css`
-**Estado:** abierta
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d` (commit `dc0f136`). Verificado en navegador: en carga limpia no aparece el aviso y la barra móvil queda visible.
 
 **Motivo (verificado en navegador):** en la primera visita el aviso es un panel fijo
 centrado abajo que **cubre la banda de tarifa** y, en móvil, además **oculta la barra
@@ -746,13 +755,13 @@ fija de reserva** (`html.has-banner .mobile-bar`). Es decir: en la única visita
 muchos usuarios hacen, el aviso tapa el precio y desactiva el CTA principal. Y como
 `GA_MEASUREMENT_ID` sigue siendo el placeholder, hoy ese peaje no compra ni un dato.
 
-- [ ] **Mientras no haya ID de GA4**, no mostrar el aviso: en `loadAnalytics()`/arranque,
+- [x] **Mientras no haya ID de GA4**, no mostrar el aviso: en `loadAnalytics()`/arranque,
       si `GA_MEASUREMENT_ID` contiene `XXXX`, salir sin `banner.hidden = false`.
       No se pide consentimiento para una etiqueta que no se carga.
-- [ ] **Cuando exista el ID**, el aviso pasa a barra compacta (`max-width: 420px`,
+- [x] **Cuando exista el ID**, el aviso pasa a barra compacta (`max-width: 420px`,
       alineada abajo a la izquierda) y **la barra móvil no se oculta**: se desplaza
       (`bottom: 96px`) mientras el aviso esté abierto.
-- [ ] No se modifica la lógica de consentimiento ni las claves de `localStorage`.
+- [x] No se modifica la lógica de consentimiento ni las claves de `localStorage`.
 
 **Criterio:** en una carga limpia a 390×844 y a 1440×900, el precio de la banda de tarifa
 y el CTA de la barra móvil son visibles y clicables sin cerrar nada.
@@ -762,15 +771,15 @@ y el CTA de la barra móvil son visibles y clicables sin cerrar nada.
 ### 2.7 Navegación coherente y contacto directo
 
 **Archivos:** `index.html`, `en/index.html`, `style.css`
-**Estado:** abierta
+**Estado:** ✅ **PUBLICADA** en `main` — merge `d377f2d` (commit `bdb747f`). El nombre accesible del enlace de llamada se corrigió después (`5c736d2`): `aria-label="Llamar al +57 310 813 7862"`.
 
-- [ ] Añadir `id="precios"` a `<section class="price-band" aria-labelledby="price-band-name">`
+- [x] Añadir `id="precios"` a `<section class="price-band" aria-labelledby="price-band-name">`
       (permite enlazar "ver precios" desde el hero y el menú sin cambiar la estructura).
       No tocar `aria-labelledby`.
-- [ ] Unificar la etiqueta del menú: hoy el navbar dice `COMODIDADES` y el footer
+- [x] Unificar la etiqueta del menú: hoy el navbar dice `COMODIDADES` y el footer
       `ESPACIOS` para el mismo ancla `#espacios`. Usar **`ESPACIOS`** en los dos.
       En inglés: `AMENITIES` → `SPACES` en el navbar (el footer ya dice `SPACES`).
-- [ ] Añadir una vía telefónica en el bloque `RESERVAS` del footer. **Ojo: el número del
+- [x] Añadir una vía telefónica en el bloque `RESERVAS` del footer. **Ojo: el número del
       footer no es texto plano**, es un enlace a `wa.me`; no se sustituye, se le añade
       debajo un segundo enlace con el mismo número y `href="tel:+573108137862"`:
 
@@ -945,20 +954,18 @@ Reglas:
 
 1.2 → 1.1 → 1.4 → 1.6 → 1.3 → 1.7, y 1.5 retirada. Publicada en `main` y desplegada.
 
-### Fase 2 — siguiente, en este orden
+### Fase 2 — ✅ hecha (salvo 2.3)
 
-1. **2.6** (aviso de cookies) — primero: hoy tapa el precio en la primera visita y
-   desactiva la barra móvil. Es el mayor coste de conversión que queda en la página.
-2. **2.7** (`id="precios"`, etiquetas de navegación y `tel:`) — 20 minutos, cierra el
-   último rojo de coherencia del gate.
-3. **2.1** y **2.2** (sitemap + robots) — sin riesgo, cierran el SEO técnico.
-4. **2.4** (og-image) — es lo que se ve al compartir el enlace por WhatsApp.
-5. **2.5** (galería) — solo si se puede hacer completo; un lightbox a medias es peor
-   que ninguno.
-6. **2.3** (mapa) — bloqueada hasta que lleguen los assets de §7.
+2.6 → 2.7 → 2.1 → 2.2 → 2.4 → 2.5, en ese orden. Publicada en `main` (`d377f2d`) y
+desplegada. La 2.4 necesitó una segunda pasada (`1ab2432`) porque la primera versión no
+cumplía el criterio de legibilidad. La 2.3 sigue bloqueada.
 
-> Criterio de cierre de Fase 2: `python scripts/verify.py` en **48/48**, más la revisión
-> visual de §8 en los dos anchos.
+### Fase 3 — siguiente, pero bloqueada por datos del dueño
+
+No hay tareas de código que se puedan ejecutar ya: reseñas, fotos nuevas, RNT, ficha de
+Google, Instagram y la página de privacidad dependen de material que solo puede entregar
+el dueño (§5, §6 y §7). **Lo primero que desbloquea casi todo es el ID de GA4**, porque
+sin analítica no se puede medir ninguna mejora posterior.
 
 ---
 
@@ -1048,6 +1055,37 @@ Resumen de lo que se corrigió y se añadió, para que el dueño pueda auditar e
 4. **`ROADMAP.md` iba a quedar público** en `/ROADMAP.md` al mergear, con la estrategia de
    negociación dentro. Se excluyó con `_config.yml` y se verificó el 404 en producción.
 
-### Fase 2 — pendiente
+### Fase 2 — cerrada y desplegada (29/11/2026)
 
-Sin ejecutar. Ver §4 y el orden de §10.
+| Commit | Qué hizo |
+| --- | --- |
+| `dc0f136` | Deja de pedir consentimiento mientras no haya etiqueta (§2.6) |
+| `bdb747f` | `id="precios"`, menú coherente y teléfono directo (§2.7) |
+| `ebd6108` | `sitemap.xml` con las dos versiones y sus alternates (§2.1) |
+| `4f87cc0` | `robots.txt` apuntando al sitemap (§2.2) |
+| `c172ee8` | Primera `og-image` con marca, claim y tarifa (§2.4) |
+| `92e2e09` | Galería reordenada y ampliación con `<dialog>` nativo (§2.5) |
+| `d314907` | Corrige el gate, que fallaba en inglés por una etiqueta hardcodeada |
+| `1ab2432` | Segunda pasada de la `og-image`: tres líneas grandes y tarifa en blanco |
+| `5c736d2` | El enlace de llamada anuncia el número, no solo "Llamar" |
+| `d377f2d` | Merge de la Fase 2 a `main` |
+
+**Incidencias registradas:**
+
+1. **Tercer fallo del gate.** La comprobación de navegación exigía la etiqueta `"INICIO"`
+   en el navbar de las dos páginas, así que marcaba en rojo la versión inglesa teniendo el
+   menú correcto. Lo detectó el implementador y lo documentó en el commit en vez de añadir
+   `INICIO` al navbar inglés, que habría sido el parche equivocado. Corregido en `d314907`.
+   Es el tercer agujero de `verify.py` en dos fases (antes: codificación de WhatsApp y
+   ausencia de comprobación de `#condiciones`): **el gate hay que desconfiar de él.**
+2. **La `og-image` no cumplió a la primera.** Pasó la especificación (tamaños, colores,
+   capas) pero no el criterio real: en la miniatura de 300 px de WhatsApp solo se leía la
+   marca. Los tamaños de 30/38/42 px salieron del prompt del consultor, no del
+   implementador. Segunda pasada en `1ab2432` con tres líneas grandes y contraste medido
+   sobre el fondo real (5,96:1 / 7,54:1 / 7,21:1).
+3. **Lección repetida:** una tarea de imagen o tipografía no se cierra porque el código
+   sea correcto, se cierra cuando alguien la mira al tamaño al que se va a usar.
+
+### Fase 3 — pendiente
+
+Bloqueada por material del dueño. Ver §5, §6 y §7.
