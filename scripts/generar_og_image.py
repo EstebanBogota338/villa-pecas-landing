@@ -21,7 +21,14 @@ VERDE = (49, 90, 70)        # #315A46
 OSCURO = (17, 29, 22)       # #111D16
 CREMA = "#FEFDF8"
 TEXTO = "#F3EFE1"
-ORO = "#D8C48C"
+
+# El criterio es que se lea en la miniatura de ~300 px de ancho, no en
+# grande: tres bloques el doble de altos aguantan la reduccion; cuatro
+# medianos se convierten en gris.
+#         texto                       tamano  tracking  color
+TITULO = ("VILLA PECAS", 84, 8, CREMA)
+LINEA = ("Casa entera · 22 personas", 44, 0, TEXTO)
+PRECIO = ("$1.320.000 la noche", 64, 0, CREMA)
 
 SERIF = [
     r"C:\Windows\Fonts\georgiab.ttf",
@@ -59,7 +66,9 @@ def main():
 
     # Degradado desde la izquierda para que el texto tenga contraste.
     fila = Image.new("L", (W, 1))
-    fila.putdata([int(205 * max(0.0, 1 - x / (W * 0.74)) ** 1.15) for x in range(W)])
+    # Llega mas lejos que antes: la linea de precio es mas ancha y
+    # con el degradado corto moria sobre el agua clara.
+    fila.putdata([int(210 * max(0.0, 1 - x / (W * 0.95)) ** 0.55) for x in range(W)])
     mascara = fila.resize((W, H))
     base = Image.composite(Image.new("RGB", (W, H), OSCURO), base, mascara)
 
@@ -70,10 +79,13 @@ def main():
             draw.text((x, y), ch, font=font, fill=fill)
             x += draw.textlength(ch, font=font) + tracking
 
-    tracked(72, 150, "VILLA PECAS", f(SERIF, 82), CREMA, 8)
-    draw.text((72, 268), "Casa entera con piscina", font=f(SANS, 38), fill=TEXTO)
-    draw.text((72, 322), "Restrepo, Meta · hasta 22 personas", font=f(SANS, 30), fill=TEXTO)
-    draw.text((72, 420), "$1.320.000 / noche", font=f(SANS, 42), fill=ORO)
+    titulo, tam_titulo, track, color_titulo = TITULO
+    linea, tam_linea, _, color_linea = LINEA
+    precio, tam_precio, _, color_precio = PRECIO
+
+    tracked(72, 150, titulo, f(SERIF, tam_titulo), color_titulo, track)
+    draw.text((72, 286), linea, font=f(SANS, tam_linea), fill=color_linea)
+    draw.text((72, 390), precio, font=f(SANS, tam_precio), fill=color_precio)
 
     base.save(OUT, "JPEG", quality=88, optimize=True)
     print(OUT, OUT.stat().st_size // 1024, "KB")
