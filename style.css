@@ -257,10 +257,12 @@ body {
    detras del bloque de texto, que es donde el blanco necesita contraste.
    Oscurecer la foto entera para que se lea el titular era lo que la dejaba
    apagada. */
+/* El velo se retira por decision del dueño: la foto manda y no lleva filtro
+   encima. La legibilidad la sostiene la sombra del texto. */
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: var(--overlay);
+    background: none;
 }
 
 .hero-content {
@@ -271,7 +273,10 @@ body {
     margin-left: 7%;
     margin-top: 48px;
     text-align: left;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 30px rgba(0, 0, 0, 0.45);
+    /* Sin velo, la sombra es lo unico que separa el texto del fondo: un nucleo
+       corto y denso para el filo de las letras y un halo amplio para el bloque. */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.55),
+                 0 12px 40px rgba(0, 0, 0, 0.55);
 }
 
 .hero-symbol {
@@ -2187,15 +2192,6 @@ input:focus-visible,
         letter-spacing: 1px;
     }
 
-    .hero-overlay {
-        background: linear-gradient(
-            180deg,
-            rgba(17, 29, 22, 0.48) 0%,
-            rgba(17, 29, 22, 0.52) 26%,
-            rgba(17, 29, 22, 0.64) 62%,
-            rgba(17, 29, 22, 0.84) 100%
-        );
-    }
 }
 
 /* Con el bloque estrecho, el eyebrow no cabe en una linea al tamano base. */
