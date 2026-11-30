@@ -652,15 +652,22 @@ Datos confirmados por el dueño:
 | Coordenadas | `4.294732, -73.55911` |
 | Plus Code | `67P87CVR+V9` |
 | Enlace de Waze | `https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes` |
-| Referencia visual | hay carteles alrededor del acceso |
+| Nombre del destino | `Villa Pecas – vía Restrepo/Cumaral` (nunca solo "Restrepo") |
+| Referencia del acceso | carteles que dicen **"VILLA PECAS"** con flechas |
+| Desde Bogotá | **≈4 h** saliendo por Usme, entre semana. Referencia del dueño: 4 h exactas saliendo un día de semana a las 3:33 p. m. |
+| Desde Villavicencio | ⏳ pendiente (§2.3.e) |
+| Municipio | límite exacto entre Restrepo y Cumaral. **Se conserva "Restrepo, Meta"** en el texto por reconocimiento, no por exactitud catastral |
 
-> ⚠️ **Verificar el municipio antes de publicar.** OpenStreetMap sitúa ese punto en
-> **Cumaral**, no en Restrepo (`display_name: "Cumaral, Piedemonte, Meta, 501031"`). Puede
-> ser correcto —está a unos 3,7 km del casco urbano de Restrepo, así que "límite entre
-> Restrepo y Cumaral" encaja— pero conviene confirmarlo, por dos motivos: el nombre que se
-> guarde en Waze y el SEO local. **Si el destino guardado en Waze se llama "Restrepo",
-> más de uno se detendrá 4 km antes.** Recomendación: guardar el destino como
-> "Villa Pecas – vía Restrepo/Cumaral" y no como el nombre de un municipio.
+> **Municipio: cerrado.** OpenStreetMap sitúa el punto en Cumaral
+> (`display_name: "Cumaral, Piedemonte, Meta, 501031"`), a unos 3,7 km del casco urbano de
+> Restrepo. El dueño confirma que **está justo en el límite** y decide conservar
+> "Restrepo, Meta" en el texto porque es el municipio conocido. No se cambia el copy ni el
+> `address` del JSON-LD. La mitigación del riesgo de quedarse corto es el **nombre del
+> destino en Waze**, que sí lleva los dos municipios.
+>
+> Nota para Fase 3: al crear la ficha de Google, la dirección tendrá que declarar un
+> municipio. Ahí conviene confirmar el dato catastral, porque Google no acepta "límite
+> entre dos".
 
 #### 2.3.b Contenido del panel
 
@@ -671,10 +678,19 @@ la sección:
 <div class="contact-location">
     <p class="contact-location-eyebrow">CÓMO LLEGAR</p>
 
+    <a class="contact-map"
+       href="https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes"
+       target="_blank" rel="noopener"
+       aria-label="Abrir la ubicación de Villa Pecas en Waze">
+        <img src="assets/optimizado/mapa.webp" width="1130" height="1040"
+             loading="lazy" decoding="async"
+             alt="Mapa del acceso a Villa Pecas desde la vía entre Restrepo y Cumaral">
+    </a>
+
     <ul class="contact-route">
-        <li>Desde Villavicencio: <strong>[X] min</strong> por la vía a Restrepo.</li>
-        <li>Referencia: <strong>[carteles / puente / entrada]</strong>.</li>
-        <li>Últimos [Y] m: <strong>[indicación exacta]</strong>.</li>
+        <li>Desde Bogotá: <strong>≈4 h</strong> saliendo por Usme, entre semana.</li>
+        <li>Desde Villavicencio: <strong>[X] min</strong>.</li>
+        <li>Acceso: carteles que dicen <strong>"VILLA PECAS"</strong> con flechas.</li>
     </ul>
 
     <a class="contact-waze"
@@ -690,69 +706,78 @@ la sección:
 
     <p class="contact-route-pluscode">
         Plus Code: <code>67P87CVR+V9</code>
+        <span class="contact-attribution">© OpenStreetMap</span>
     </p>
 </div>
 ```
 
 Reglas técnicas:
 
-- **Nada de `<iframe>` de Google Maps.** Cargaría cookies y peticiones de terceros, y la
-  Fase 2 acaba de dejar inactivo el aviso de consentimiento precisamente porque no hay
-  nada que consentir. Un enlace no rastrea.
-- El enlace de Waze se abre en pestaña nueva con `rel="noopener"` y lleva `data-cta`
-  propio para poder medirlo cuando exista GA4.
+- **Nada de `<iframe>`.** El dueño eligió imagen estática enlazada (§2.3.c). Un enlace no
+  carga cookies ni peticiones de terceros; un `iframe` sí.
+- **Un solo enlace de Waze, sin JavaScript.** `https://waze.com/ul?ll=…&navigate=yes` es el
+  universal link oficial: en móvil con Waze instalado abre la app, y en escritorio abre el
+  mapa web de Waze. **No hace falta detectar el dispositivo** ni usar el esquema
+  `waze://`, que rompería el escritorio.
+- **Dos enlaces a Waze, no uno:** la imagen y el botón. La imagen es un extra táctil, el
+  botón es el CTA medible. La imagen lleva `aria-label` propio para que no se anuncie como
+  "imagen" dos veces.
+- El enlace se abre en pestaña nueva con `rel="noopener"`; el botón lleva `data-cta`.
 - El **Plus Code** va en texto seleccionable: funciona en Google Maps y en Waze, se puede
-  copiar, dictar por teléfono y va en un folleto o en un QR. Es el dato más barato y más
-  resistente que puede publicar.
+  copiar, dictar por teléfono y va en un folleto o en un QR.
+- **Las coordenadas en crudo no se muestran**: solo viven en el `href`. En pantalla van el
+  Plus Code y el botón.
 - En móvil el panel ocupa menos que la foto (320 px), así que la sección se acorta: es
   ganancia, no pérdida.
-- Contraste AA sobre `--green-dark`; botón con área táctil ≥ 44 px.
+- Contraste AA sobre `--green-dark`; botón y enlace de imagen con área táctil ≥ 44 px.
 
-#### 2.3.c El mapa: iframe de Waze o imagen estática
 
-El dueño pidió un mapa incrustado "similar a una captura de mapa". Hay dos formas y no
-cuestan lo mismo:
+#### 2.3.c El mapa: imagen estática enlazada (decisión cerrada)
 
-| Mecanismo | Peso | Cookies de terceros | Riesgo |
-| --- | --- | --- | --- |
-| **A · Imagen estática enlazada a Waze** (recomendada) | ~40-80 KB, una sola petición | Ninguna | Ninguno; no rompe CLS ni el consentimiento |
-| B · `iframe` de Waze (`embed.waze.com/iframe?zoom=16&lat=4.294732&lon=-73.55911`) | Cientos de KB de JS + teselas | Sí, waze.com | Reabre el frente del consentimiento que la 2.6 acaba de cerrar |
+**Decisión del dueño (29/11/2026): imagen estática que enlaza a Waze.** Se descarta el
+`iframe` de Waze: costaría cientos de KB de JS y teselas, cargaría cookies de waze.com
+—justo lo que la 2.6 acaba de dejar en cero— y para un lector de pantalla sería una caja
+opaca. El objetivo del bloque no es explorar el mapa, es llegar.
 
-**Recomendación: A.** El objetivo del bloque no es que el huésped explore el mapa, es que
-llegue. El 90 % va a tocar el botón y saltar a la app; la imagen da el mismo contexto y
-cuesta una fracción. Y una imagen con `width`/`height` y `alt` no da problemas de CLS ni
-de accesibilidad, mientras que un `iframe` es una caja opaca para un lector de pantalla.
+**Especificación del asset** — `assets/optimizado/mapa.webp`:
 
-La imagen debe ser un mapa **del punto exacto** con los accesos visibles, no una captura
-de ciudad: lo que el huésped necesita reconocer es el cruce, no el departamento. Se
-genera una vez desde Waze/OSM y se guarda en `assets/optimizado/mapa.webp` (≤ 80 KB).
+| Requisito | Valor |
+| --- | --- |
+| Tamaño | 1130×1040 px (2× del hueco de escritorio, 565×520) |
+| Formato y peso | WebP, ≤ 80 KB |
+| Encuadre | el **punto exacto y el acceso**, no una vista de ciudad ni del departamento. El huésped tiene que reconocer el cruce |
+| Marcador | punto o chincheta sobre `4.294732, -73.55911` |
+| Leyenda | la palabra **"VILLA PECAS"** junto al marcador (es lo que dicen los carteles) |
+| Atribución | **`© OpenStreetMap`** visible en el panel o incrustada en la imagen |
 
-**Si el dueño insiste en el `iframe`** (decisión suya, no del implementador), condiciones
-mínimas: `title` descriptivo, `loading="lazy"`, dimensiones fijas en el contenedor para no
-romper CLS, `referrerpolicy="no-referrer"`, y el enlace de Waze **siempre** visible debajo
-porque dentro del `iframe` no se puede garantizar el salto a la app. Además habría que
-revisar la política de consentimiento antes de publicarlo.
+> ⚠️ **No usar capturas de Google Maps ni de Waze.** Su licencia no permite publicar el
+> mapa en un sitio propio. La imagen se genera de teselas de OpenStreetMap (o se dibuja
+> como esquema), y la atribución es obligatoria.
+
+Si el implementador no puede obtener teselas, **no inventa un mapa**: avisa y se resuelve
+con un esquema de líneas (vía principal → cruce → acceso) dibujado como SVG y exportado a
+WebP. Un esquema honesto es mejor que un mapa falso.
 
 #### 2.3.d FAQ 2: el aviso de Google Maps
 
-La decisión A ya está tomada, así que el FAQ 2 se reescribe. Hoy dice que la ubicación
-exacta se envía por WhatsApp. Debe pasar a:
+Hoy dice que la ubicación exacta se envía por WhatsApp. Debe pasar a:
 
 > Estamos en el límite entre Restrepo y Cumaral, sobre la vía que une los dos municipios.
-> En la sección de contacto tienes el botón de Waze y el Plus Code. **No uses Google Maps
-> para el tramo final**: te manda al otro lado del río. Si te pierdes, escríbenos y te
-> guiamos.
+> En la sección de contacto tienes el mapa, el botón de Waze y el Plus Code. **No uses
+> Google Maps para el tramo final**: te manda al otro lado del río. Si te pierdes,
+> escríbenos y te guiamos.
 
 Ese aviso, además de útil, es una señal de que quien gestiona la casa conoce el terreno.
 
-#### 2.3.e Lo que falta del dueño
+#### 2.3.e Lo que falta
 
-Ya entregado: coordenadas y Plus Code. **Pendiente:**
+**Ya entregado:** coordenadas, Plus Code, nombre del destino, texto de los carteles,
+tiempo desde Bogotá, decisión del municipio y mecanismo del mapa.
 
-1. **Minutos reales** desde Villavicencio y desde Restrepo (no estimados).
-2. **Qué dicen los carteles** del acceso, o la referencia exacta del tramo final: es la
-   frase que salva al que llega de noche.
-3. **Confirmar el municipio** (ver el aviso de §2.3.a).
+**Pendiente (no bloquea la implementación):**
+
+1. **Minutos desde Villavicencio.** Si no llega, se omite esa línea y el panel queda con
+   Bogotá y el acceso. No se inventa.
 
 **Criterio de aceptación:** la foto repetida desaparece; el panel se lee a 360 px sin
 desbordar; el enlace de Waze abre la app en móvil; el Plus Code se puede seleccionar; los
@@ -980,9 +1005,10 @@ Bloquean texto que **no debe escribirse** hasta tenerlos:
 | ~~Coordenadas del punto~~ | — | ✅ `4.294732, -73.55911` (29/11/2026) |
 | ~~Plus Code~~ | Panel "Cómo llegar" | ✅ `67P87CVR+V9` |
 | ~~Enlace de Waze~~ | Panel "Cómo llegar" | ✅ derivado de las coordenadas |
-| **Minutos reales** desde Villavicencio y desde Restrepo | Panel "Cómo llegar" | 2.3 |
-| **Qué dicen los carteles** del acceso / referencia del tramo final | Panel "Cómo llegar" | 2.3 |
-| **Municipio real** del punto (OSM dice Cumaral) | Panel y SEO local | 2.3 |
+| ~~Referencia del acceso~~ | Panel "Cómo llegar" | ✅ carteles "VILLA PECAS" con flechas |
+| ~~Tiempo desde Bogotá~~ | Panel "Cómo llegar" | ✅ ≈4 h entre semana por Usme |
+| ~~Municipio~~ | Copy y JSON-LD | ✅ se conserva "Restrepo, Meta" (límite exacto) |
+| **Minutos desde Villavicencio** | Panel "Cómo llegar" | 2.3 (opcional; si falta, se omite la línea) |
 | Imagen del mapa | Mapa estático | 2.3 |
 | ID de medición GA4 | `js/analytics.js` | 6, 2.6 |
 | Texto legal de privacidad | Página de privacidad | 6 |
@@ -1237,8 +1263,12 @@ Rama `fix/ronda-owner-1`. Gate en 48/48 después de todos los cambios.
   río y el coste de las llegadas perdidas supera el de publicar el punto.
 - **Se añade el aviso de Google Maps en el FAQ 2** (§2.3.d): "no uses Maps para el tramo
   final".
-- **Mecanismo del mapa pendiente** de elegir entre imagen estática enlazada a Waze
-  (recomendada) o `iframe` de Waze (§2.3.c).
+- **Mecanismo del mapa: imagen estática enlazada a Waze** (§2.3.c). Se descarta el
+  `iframe`.
+- **El destino en Waze se guarda como** `Villa Pecas – vía Restrepo/Cumaral`, no como un
+  municipio suelto.
+- **El copy conserva "Restrepo, Meta"** aunque el punto esté justo en el límite y OSM lo
+  asigne a Cumaral: es el municipio conocido y el dueño lo prefiere.
 
 ### Fase 3 — pendiente
 
