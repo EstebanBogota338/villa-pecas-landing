@@ -741,6 +741,12 @@ opaca. El objetivo del bloque no es explorar el mapa, es llegar.
 
 **Especificación del asset** — `assets/optimizado/mapa.webp`:
 
+> ✅ **Ya generado** (`cab032a`): `assets/optimizado/mapa.webp`, 1130×1040, WebP, 42 KB,
+> compuesto desde teselas de OpenStreetMap sobre el punto exacto, con marcador, etiqueta
+> "VILLA PECAS / vía Restrepo / Cumaral" y crédito `© OpenStreetMap` incrustado. El script
+> reproducible está en `scripts/generar_mapa.py` (`--zoom`, `--provider`). El
+> implementador **no tiene que generarlo**, solo integrarlo.
+
 | Requisito | Valor |
 | --- | --- |
 | Tamaño | 1130×1040 px (2× del hueco de escritorio, 565×520) |
