@@ -15,12 +15,14 @@
     --text: #31483A;
     --text-light: #F7F3E8;
     --navbar-bg: rgba(49, 90, 70, 0.90);
+    /* Velo lateral: cubre la mitad donde nace el texto y desaparece hacia la
+       derecha, asi que la terraza y la piscina se quedan a plena luz. */
     --overlay: linear-gradient(
-        180deg,
-        rgba(17, 29, 22, 0.40) 0%,
-        rgba(17, 29, 22, 0.10) 30%,
-        rgba(17, 29, 22, 0.18) 60%,
-        rgba(17, 29, 22, 0.68) 100%
+        90deg,
+        rgba(17, 29, 22, 0.88) 0%,
+        rgba(17, 29, 22, 0.80) 40%,
+        rgba(17, 29, 22, 0.52) 68%,
+        rgba(17, 29, 22, 0.00) 90%
     );
     --font-display: "Cormorant Garamond", serif;
     --font-body: "Montserrat", sans-serif;
@@ -239,7 +241,7 @@ body {
     min-height: 88vh;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     overflow: hidden;
 }
 
@@ -258,26 +260,22 @@ body {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(
-            ellipse 86% 62% at 50% 48%,
-            rgba(17, 29, 22, 0.72) 0%,
-            rgba(17, 29, 22, 0.52) 58%,
-            rgba(17, 29, 22, 0) 88%
-        ),
-        var(--overlay);
+    background: var(--overlay);
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    width: min(900px, 90%);
-    text-align: center;
-    margin-top: 80px;
+    /* Bloque estrecho y a la izquierda: cabe entero dentro de la zona velada. */
+    width: min(560px, 84%);
+    margin-left: 7%;
+    margin-top: 48px;
+    text-align: left;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
 .hero-symbol {
+    display: none;           /* pertenecia a la composicion centrada */
     color: var(--gold);
     font-size: 2.5rem;
     margin-bottom: 1rem;
@@ -319,7 +317,7 @@ body {
     width: 90px;
     height: 1px;
     background: var(--gold);
-    margin: 2rem auto;
+    margin: 2rem 0;          /* alineada al bloque, no centrada */
 }
 
 
@@ -2203,5 +2201,37 @@ input:focus-visible,
 @media (max-width: 700px) {
     .hero-background {
         background-position: 40% center;
+    }
+}
+
+/* En vertical el texto ocupa casi todo el ancho, asi que la banda pasa a
+   vertical: el velo se concentra abajo y la fachada respira arriba. */
+@media (max-width: 700px) {
+    .hero-content {
+        width: 88%;
+        margin-left: 6%;
+    }
+
+    /* 45 caracteres con 1,5 px de tracking no caben en 343 px: se aprieta. */
+    .hero-eyebrow {
+        letter-spacing: 1px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(17, 29, 22, 0.48) 0%,
+            rgba(17, 29, 22, 0.52) 26%,
+            rgba(17, 29, 22, 0.64) 62%,
+            rgba(17, 29, 22, 0.84) 100%
+        );
+    }
+}
+
+/* Con el bloque estrecho, el eyebrow no cabe en una linea al tamano base. */
+@media (min-width: 701px) {
+    .hero-eyebrow {
+        font-size: 0.95rem;
+        letter-spacing: 3px;
     }
 }
