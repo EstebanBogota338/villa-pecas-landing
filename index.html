@@ -120,7 +120,7 @@
       "name": "¿Dónde está ubicada exactamente y cómo llego?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Estamos en el límite entre Restrepo y Cumaral, un punto estratégico para llegar rápido a ambos municipios. Te enviamos la ubicación exacta por WhatsApp al confirmar tu reserva."
+        "text": "Estamos en el límite entre Restrepo y Cumaral, sobre la vía que une los dos municipios. En la sección de contacto tienes el mapa, el botón de Waze y el Plus Code. No uses Google Maps para el tramo final: te manda al otro lado del río. Si te pierdes, escríbenos y te guiamos."
       }
     },
     {
@@ -1038,7 +1038,7 @@
                 <span class="faq-icon" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-                <p>Estamos en el límite entre Restrepo y Cumaral, un punto estratégico para llegar rápido a ambos municipios. Te enviamos la ubicación exacta por WhatsApp al confirmar tu reserva.</p>
+                <p>Estamos en el límite entre Restrepo y Cumaral, sobre la vía que une los dos municipios. En la sección de contacto tienes el mapa, el botón de Waze y el Plus Code. No uses Google Maps para el tramo final: te manda al otro lado del río. Si te pierdes, escríbenos y te guiamos.</p>
             </div>
         </details>
 
@@ -1083,15 +1083,38 @@
 
 <section class="contact" id="contacto">
 
-    <div class="contact-image">
+    <div class="contact-location">
+        <p class="contact-location-eyebrow">CÓMO LLEGAR</p>
 
-        <img
-            src="assets/optimizado/TurcoGrid.webp"
-            loading="lazy"
-            decoding="async"
-            alt="Turco de Villa Pecas"
-        >
+        <a class="contact-map"
+           href="https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes"
+           target="_blank" rel="noopener"
+           aria-label="Abrir la ubicación de Villa Pecas en Waze">
+            <img src="assets/optimizado/mapa.webp" width="1130" height="1040"
+                 loading="lazy" decoding="async"
+                 alt="Mapa del acceso a Villa Pecas desde la vía entre Restrepo y Cumaral">
+        </a>
 
+        <ul class="contact-route">
+            <li>Desde Bogotá: <strong>≈4 h</strong> saliendo por Usme, entre semana.</li>
+            <li>Acceso: carteles que dicen <strong>"VILLA PECAS"</strong> con flechas.</li>
+        </ul>
+
+        <a class="contact-waze"
+           href="https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes"
+           target="_blank" rel="noopener" data-cta="contacto-waze">
+            Abrir en Waze <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <p class="contact-route-note">
+            Usa Waze, no Google Maps: el mapa de Google cruza el río por un paso que no
+            existe y te deja en la otra orilla.
+        </p>
+
+        <p class="contact-route-pluscode">
+            Plus Code: <code>67P87CVR+V9</code>
+            <span class="contact-attribution">&copy; OpenStreetMap</span>
+        </p>
     </div>
 
 
