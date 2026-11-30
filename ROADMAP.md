@@ -16,9 +16,10 @@ bloque de contacto**, en sustitución de una foto repetida.
 Falta elegir el mecanismo del mapa (§2.3.c), recibir dos datos (§2.3.e) e implementar.
 
 **Siguiente: cerrar la Fase 2** (mergear la 2.3, que ya está implementada en
-`feat/fase-2-3-como-llegar`) y luego **activar GA4** (`G-SLT174Z8K8`), que es la última
-tarea de código que no depende de material nuevo. A partir de ahí, la Fase 3 depende de
-reseñas, fotos, RNT e Instagram: cosas del dueño, listadas en §7.bis.
+`feat/fase-2-3-como-llegar`) y luego la **Fase 3 en su parte posible**: reseñas, retoque
+de las fotos del parqueadero y las acciones de la ficha de Google. Quedan **fuera por
+decisión del dueño**: Instagram, RNT y la analítica (Fase 4, con el ID ya entregado pero
+sin activar).
 
 Modelo confirmado por el dueño: **casa completa** (exclusiva), con equivalente por
 persona y negociación caso a caso para grupos menores de 22. **Sin mínimo de personas
@@ -651,7 +652,7 @@ Datos confirmados por el dueño:
 
 | Dato | Valor |
 | --- | --- |
-| Coordenadas | `4.294732, -73.55911` |
+| Coordenadas | `4.294732, -73.55911` — ⚠️ el pin de la ficha de Google está 30 m al sur (`4.294469, -73.559167`); ver §5.1 |
 | Plus Code | `67P87CVR+V9` |
 | Enlace de Waze | `https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes` |
 | Nombre del destino | `Villa Pecas – vía Restrepo/Cumaral` (nunca solo "Restrepo") |
@@ -956,20 +957,46 @@ material que solo puede producir él (reseñas, fotos nuevas, RNT) y la cuenta d
 
 ### 5.1 Google Business Profile — ✅ existe, hay que arreglarla
 
+Datos reales de la ficha (captura del dueño, 30/11/2026):
+
 | Dato | Valor |
 | --- | --- |
+| Nombre | `Villa Pecas Casa campestre` |
+| Categoría | `Farmstay` |
 | Ficha | `https://maps.app.goo.gl/ofQUxy6DdyAtssn78` |
 | Enlace para pedir reseña | `https://g.page/r/Ce7ktzIIsV-dECE/review` |
+| Sitio web en la ficha | `estebanbogota338.github.io` ✅ |
+| Teléfono | `310 8137862` |
+| Pin (coordenadas del panel) | `4.294469, -73.559167` |
+| Plus Code del panel | `7CVR+Q8P, Cumaral, Meta` |
 
-El segundo enlace es el que hay que enviar por WhatsApp al terminar cada estadía: es la
+El enlace de reseña es el que hay que enviar por WhatsApp al terminar cada estadía: es la
 vía más corta entre "huésped contento" y "reseña pública".
+
+> ⚠️ **Discrepancia de coordenadas: 30 metros.** El pin de la ficha
+> (`4.294469, -73.559167`) está **~30 m al sur** de las coordenadas que el dueño entregó
+> para la web (`4.294732, -73.55911`), y el Plus Code no coincide:
+> `7CVR+Q8P` (Google) frente a `67P87CVR+V9` (el que publica la web). En una finca, 30 m
+> pueden ser la puerta o el lote de al lado. **Hay que elegir un punto y usarlo en los
+> tres sitios** —ficha, mapa de la web y enlace de Waze—. Recomendación: el de la ficha,
+> porque es el que Google ya validó y el que sale cuando alguien busca el negocio.
+
+> ⚠️ **El municipio: Google dice Cumaral.** El Plus Code de la ficha es
+> `7CVR+Q8P, **Cumaral**, Meta`, igual que OpenStreetMap. La web dice "Restrepo, Meta".
+> Para el SEO local eso parte la señal: Google asocia la ficha a Cumaral y la web a
+> Restrepo. No es urgente —la FAQ ya dice "límite entre Restrepo y Cumaral" y eso cubre
+> las dos búsquedas—, pero conviene saberlo antes de invertir en posicionamiento.
+
+> **Categoría:** `Farmstay` es una granja con alojamiento. Esta casa es una vivienda
+> vacacional con piscina y turco. Conviene revisar si `Vacation home rental` o `Cottage`
+> describen mejor el producto: la categoría pesa en qué búsquedas apareces.
 
 Acciones del dueño (no son código, ver §7.bis):
 
 1. **Corregir el pin**: business.google.com → Editar perfil → Ubicación → arrastrar el pin
-   a `4.294732, -73.55911`.
-2. Completar categoría, horarios, teléfono, sitio web y fotos. El campo **sitio web** es
-   tráfico gratis: debe apuntar a `https://estebanbogota338.github.io/villa-pecas-landing/`.
+   al punto exacto que se elija (ver la discrepancia de arriba).
+2. Completar **horarios** y **fotos**; revisar la **categoría**. El campo sitio web ya
+   apunta bien.
 3. Pedir reseñas con el enlace de arriba.
 
 > ⚠️ **Corregir el pin NO arregla las rutas.** El pin dice dónde está el negocio; la ruta
@@ -990,6 +1017,22 @@ Acciones del dueño (no son código, ver §7.bis):
 - **No se publica una sección vacía.** El bloque completo (markup + CSS) queda escrito en
   este documento para que, cuando el dueño pegue las tres reseñas, sea una tarea de 15
   minutos y no una de diseño.
+
+> 🚫 **No copiar y pegar las reseñas que aparecen en Google.** Es la tentación obvia y no
+> se puede: el contenido de Google Maps está bajo sus términos de servicio, que prohíben
+> reutilizarlo fuera de Google, y el texto es de quien lo escribió, no de la casa. Además,
+> el mismo texto duplicado en dos sitios no aporta SEO y sí puede restar.
+>
+> **Lo que sí se puede hacer, y es igual de fácil:**
+>
+> 1. **Pedirle al mismo huésped que te lo mande por WhatsApp** con permiso para publicarlo.
+>    Las palabras son suyas igual, pero ahora te las cede a ti y son tu contenido. Es el
+>    camino recomendado.
+> 2. **Enlazar a Google**: un botón "Ver las reseñas en Google" que abre la ficha. Siempre
+>    permitido y además lleva tráfico a la ficha, que es donde quieres que reseñen.
+> 3. **Places API** con widget oficial: legal, pero mete peticiones de Google en la página
+>    y cobra cuota. No vale la pena para tres reseñas.
+
 - ⚠️ **Nada de `AggregateRating` con reseñas propias.** Google no admite marcado de
   valoración agregada con opiniones que la empresa recoge sobre sí misma: se ignora o se
   penaliza con una acción manual. Los testimonios se publican como **texto visible, sin
@@ -1005,20 +1048,24 @@ Acciones del dueño (no son código, ver §7.bis):
       muestran matrículas legibles de dos vehículos y maleza en el borde. **No requiere
       sesión nueva**, solo difuminar las placas y recortar. Hasta entonces, esa foto es
       la última del carrusel (§2.5).
-- [ ] 🔒 **Instagram / redes**: enlace en el footer cuando exista la cuenta.
 
-> **Decisión del dueño (29/11/2026): no añadir el icono con el enlace vacío.** Un icono
-> que no lleva a ningún sitio es peor que no tenerlo: el visitante lo pulsa, no pasa nada,
-> y para un lector de pantalla es un enlace sin destino. Cuando exista la cuenta son tres
-> líneas de HTML y un `rel="noopener"`.
+**Fuera del alcance por decisión del dueño (30/11/2026):** Instagram y RNT. La cuenta de
+Instagram la creará él más adelante y el RNT no existe todavía. La página queda lista para
+recibirlos: cuando lleguen son tres líneas de HTML cada uno (§7.bis).
 
-- [ ] 🔒 **RNT** (Registro Nacional de Turismo): mostrar número en footer cuando exista.
-      En Colombia es obligatorio para prestadores turísticos; si no existe, es la
-      prioridad legal por encima de cualquier cambio de copy.
+> **Decisión sobre el icono de Instagram:** no se añade con el enlace vacío. Un icono que
+> no lleva a ningún sitio es peor que no tenerlo: el visitante lo pulsa, no pasa nada, y
+> para un lector de pantalla es un enlace sin destino.
 
 ---
 
-## 6. FASE 4 — Analítica — 🔓 DESBLOQUEADA
+## 6. FASE 4 — Analítica — ⏸️ EN ESPERA POR DECISIÓN DEL DUEÑO
+
+> **Decisión del dueño (30/11/2026): la analítica se deja para más adelante.** El ID
+> `G-SLT174Z8K8` está entregado y la tarea está lista para ejecutarse cuando quiera, pero
+> no se activa ahora. Consecuencia que conviene tener presente: **mientras no haya
+> analítica no se puede medir ninguna de las mejoras de las fases 1, 2 y 3.** Se puede
+> seguir, pero se avanza a ciegas.
 
 - [ ] **GA4 real**: el dueño entrega `G-SLT174Z8K8` el 29/11/2026. Sustituir
       `GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'` en `js/analytics.js`. A partir de ahí la guarda
@@ -1090,8 +1137,8 @@ tareas juntas:
 | 2 | **Reportar la carretera de acceso** | Google Maps → menú → Editar el mapa → añadir o corregir carretera | Arreglar el pin no arregla las rutas; esto sí, con el tiempo |
 | 3 | **Completar la ficha**: categoría, horarios, teléfono y **sitio web** | business.google.com | El campo web es tráfico gratis que hoy no se está usando |
 | 4 | **Pedir 3 reseñas** con el enlace directo | `g.page/r/Ce7ktzIIsV-dECE/review` | Desbloquea la tarea de mayor impacto comercial que queda |
-| 5 | **Crear el RNT** | Cámara de Comercio del Meta | Obligatorio en Colombia y argumento de confianza |
-| 6 | **Crear la cuenta de Instagram** | — | Hoy el sitio no tiene ninguna red social enlazada |
+| 5 | **Crear el RNT** — ⏸️ aplazado por el dueño (30/11) | Cámara de Comercio del Meta | Obligatorio en Colombia y argumento de confianza |
+| 6 | **Crear la cuenta de Instagram** — ⏸️ aplazado por el dueño (30/11) | — | Hoy el sitio no tiene ninguna red social enlazada |
 
 > **Sobre el orden:** la acción 1 tarda cinco minutos y la 4 depende de que los huéspedes
 > respondan. Empieza por las dos primeras y por la 4; la 5 tarda semanas de trámite y
