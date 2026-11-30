@@ -15,8 +15,10 @@ bloque de contacto**, en sustitución de una foto repetida.
 `4.294732, -73.55911` (Plus Code `67P87CVR+V9`) y la regla de §0 cambió en consecuencia.
 Falta elegir el mecanismo del mapa (§2.3.c), recibir dos datos (§2.3.e) e implementar.
 
-**Siguiente: Fase 3 — confianza y prueba social (§5)**, bloqueada por material real
-(reseñas, fotos nuevas, RNT, ficha de Google).
+**Siguiente: cerrar la Fase 2** (mergear la 2.3, que ya está implementada en
+`feat/fase-2-3-como-llegar`) y luego **activar GA4** (`G-SLT174Z8K8`), que es la última
+tarea de código que no depende de material nuevo. A partir de ahí, la Fase 3 depende de
+reseñas, fotos, RNT e Instagram: cosas del dueño, listadas en §7.bis.
 
 Modelo confirmado por el dueño: **casa completa** (exclusiva), con equivalente por
 persona y negociación caso a caso para grupos menores de 22. **Sin mínimo de personas
@@ -947,50 +949,99 @@ resuelve y no rompe `aria-labelledby`; el `tel:` marca correctamente en móvil y
 
 ---
 
-## 5. FASE 3 — Confianza y prueba social — 🔒 BLOQUEADA
+## 5. FASE 3 — Confianza y prueba social — 🔓 PARCIALMENTE DESBLOQUEADA
 
-No se implementa hasta que el dueño entregue material real.
+**La ficha de Google ya existe**: el dueño la entregó el 29/11/2026. Sigue faltando
+material que solo puede producir él (reseñas, fotos nuevas, RNT) y la cuenta de Instagram.
 
-- [ ] 🔒 **Reseñas**: sección de testimonios + `AggregateRating` en JSON-LD.
-      **Requiere:** 3 reseñas reales (texto, nombre, ciudad, fecha) o acceso a la
-      ficha de Google. Prohibido inventar, maquetar placeholders visibles o usar
-      reseñas de terceros.
-      **Alternativa mientras no existan:** capturas de conversaciones de WhatsApp con
-      permiso del huésped (nombre y foto tapados) **no** sustituyen una reseña, pero sí
-      se pueden publicar como "lo que nos escriben" si el dueño lo autoriza.
+### 5.1 Google Business Profile — ✅ existe, hay que arreglarla
+
+| Dato | Valor |
+| --- | --- |
+| Ficha | `https://maps.app.goo.gl/ofQUxy6DdyAtssn78` |
+| Enlace para pedir reseña | `https://g.page/r/Ce7ktzIIsV-dECE/review` |
+
+El segundo enlace es el que hay que enviar por WhatsApp al terminar cada estadía: es la
+vía más corta entre "huésped contento" y "reseña pública".
+
+Acciones del dueño (no son código, ver §7.bis):
+
+1. **Corregir el pin**: business.google.com → Editar perfil → Ubicación → arrastrar el pin
+   a `4.294732, -73.55911`.
+2. Completar categoría, horarios, teléfono, sitio web y fotos. El campo **sitio web** es
+   tráfico gratis: debe apuntar a `https://estebanbogota338.github.io/villa-pecas-landing/`.
+3. Pedir reseñas con el enlace de arriba.
+
+> ⚠️ **Corregir el pin NO arregla las rutas.** El pin dice dónde está el negocio; la ruta
+> la calcula el grafo de carreteras de Google. Si el acceso no está dibujado en Google
+> Maps, seguirá mandando al otro lado del río **aunque el pin esté perfecto**. Eso se
+> reporta aparte, con "Editar el mapa → añadir o corregir una carretera", y pasa por
+> moderación. Mientras tanto, lo que funciona es lo que ya tiene el sitio: Waze, Plus Code
+> y el aviso de no usar Maps en el tramo final.
+
+- [ ] 🔒 **Fotos y categoría de la ficha**: se completan desde la cuenta de Google, no
+      desde el código. Requiere que el dueño lo haga.
+
+### 5.2 Reseñas — 🔒 bloqueadas, pero dejarlo listo
+
+- [ ] 🔒 **Sección de testimonios**. **Requiere:** 3 reseñas reales (texto, nombre,
+      ciudad, fecha). Prohibido inventar, maquetar placeholders visibles o usar reseñas
+      de terceros.
+- **No se publica una sección vacía.** El bloque completo (markup + CSS) queda escrito en
+  este documento para que, cuando el dueño pegue las tres reseñas, sea una tarea de 15
+  minutos y no una de diseño.
+- ⚠️ **Nada de `AggregateRating` con reseñas propias.** Google no admite marcado de
+  valoración agregada con opiniones que la empresa recoge sobre sí misma: se ignora o se
+  penaliza con una acción manual. Los testimonios se publican como **texto visible, sin
+  JSON-LD**. El `AggregateRating` solo tendrá sentido cuando existan reseñas en Google,
+  Booking o Airbnb, que sí son de terceros.
+- **Alternativa mientras no existan:** capturas de conversaciones de WhatsApp con permiso
+  del huésped (nombre tapado) **no** sustituyen una reseña, pero sí se pueden publicar
+  como "lo que nos escriben" si el dueño lo autoriza.
+
 - [ ] 🔒 **Fotos nuevas**: atardecer de la piscina, exterior/fachada, grupo real.
       **Requiere:** sesión de fotos. Mientras no existan, el sitio usa las 15 actuales.
 - [ ] 🔒 **Retoque de `ParqGal.webp` / `ParqGrid.webp`**: las fotos del parqueadero
       muestran matrículas legibles de dos vehículos y maleza en el borde. **No requiere
       sesión nueva**, solo difuminar las placas y recortar. Hasta entonces, esa foto es
       la última del carrusel (§2.5).
-- [ ] 🔒 **Google Business Profile**: crear/verificar ficha, categoría, horarios,
-      fotos y enlace al sitio. **Requiere:** acceso a la cuenta de Google del dueño
-      y dirección verificable.
-- [ ] 🔒 **Instagram / redes**: enlace en el footer cuando existan. **Requiere:** URL.
+- [ ] 🔒 **Instagram / redes**: enlace en el footer cuando exista la cuenta.
+
+> **Decisión del dueño (29/11/2026): no añadir el icono con el enlace vacío.** Un icono
+> que no lleva a ningún sitio es peor que no tenerlo: el visitante lo pulsa, no pasa nada,
+> y para un lector de pantalla es un enlace sin destino. Cuando exista la cuenta son tres
+> líneas de HTML y un `rel="noopener"`.
+
 - [ ] 🔒 **RNT** (Registro Nacional de Turismo): mostrar número en footer cuando exista.
       En Colombia es obligatorio para prestadores turísticos; si no existe, es la
       prioridad legal por encima de cualquier cambio de copy.
 
 ---
 
-## 6. FASE 4 — Analítica — 🔒 BLOQUEADA
+## 6. FASE 4 — Analítica — 🔓 DESBLOQUEADA
 
-- [ ] 🔒 **GA4 real**: sustituir `GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'` en
-      `js/analytics.js` por el ID del dueño. **Requiere:** ID `G-XXXXXXXXXX` entregado.
-      Hoy la constante tiene una guarda (`indexOf('XXXX')`): sin ID **no se hace
-      ninguna petición**, así que no hay que tocar nada más.
+- [ ] **GA4 real**: el dueño entrega `G-SLT174Z8K8` el 29/11/2026. Sustituir
+      `GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'` en `js/analytics.js`. A partir de ahí la guarda
+      `indexOf('XXXX')` deja de aplicar y la etiqueta se carga **solo tras consentimiento**.
+      El evento `click_whatsapp` con `data-cta` ya está escrito y empieza a registrar.
+
+> ⚠️ **Al activar el ID vuelve el aviso de cookies.** La lógica de §2.6 está hecha justo
+> para eso: sin ID no se muestra, con ID sí. Pero el CSS que lo coloca por encima de la
+> barra móvil (`html.has-banner .cookie-banner { bottom: 96px }`) **nunca se ha visto en
+> producción**, porque el aviso nunca ha llegado a mostrarse. Activar GA4 y verificar el
+> aviso van en el **mismo commit**, con capturas a 390 y 1440 px comprobando que el precio
+> de la banda y el CTA de la barra móvil siguen visibles.
+
 - [ ] 🔒 **Página de privacidad** (`/privacidad/` y `/en/privacy/`) y enlace desde el
-      banner de cookies y el footer. **Requiere:** texto legal del dueño.
+      banner de cookies y el footer. **Requiere:** texto legal.
+
+> **La única combinación que conviene evitar** es activar analítica y no tener política de
+> privacidad. Con GA4 y el banner activos el sitio recoge datos y no dice qué hace con
+> ellos. No hace falta un abogado: hace falta un texto de diez líneas —qué se recoge, para
+> qué, cómo se borra y a quién se escribe—. Es deuda que crece con cada visita.
+
 - [ ] 🔒 **Eventos adicionales** (clic en tarjeta, apertura de FAQ, scroll 75 %):
       solo después de que GA4 esté activo y validado.
-
-> **Nota de prioridad.** Mientras GA4 no exista, el aviso de cookies solo resta (§2.6) y
-> no hay forma de medir ninguna mejora de este roadmap. Consecuencia práctica: **conseguir
-> el ID de GA4 vale más que cualquier otra tarea de esta fase**, y §2.6 debe ejecutarse
-> antes de publicar.
->
-> El banner de consentimiento **ya funciona**: no se modifica su lógica.
 
 ---
 
@@ -1015,9 +1066,36 @@ Bloquean texto que **no debe escribirse** hasta tenerlos:
 | ~~Tiempo desde Bogotá~~ | Panel "Cómo llegar" | ✅ ≈4 h entre semana por Usme |
 | ~~Municipio~~ | Copy y JSON-LD | ✅ se conserva "Restrepo, Meta" (límite exacto) |
 | **Minutos desde Villavicencio** | Panel "Cómo llegar" | 2.3 (opcional; si falta, se omite la línea) |
-| Imagen del mapa | Mapa estático | 2.3 |
-| ID de medición GA4 | `js/analytics.js` | 6, 2.6 |
+| ~~Imagen del mapa~~ | Panel "Cómo llegar" | ✅ `assets/optimizado/mapa.webp` (`cab032a`) |
+| ~~ID de medición GA4~~ | `js/analytics.js` | ✅ `G-SLT174Z8K8` (29/11/2026) |
+| ~~Ficha de Google Business Profile~~ | Enlaces del sitio | ✅ `maps.app.goo.gl/ofQUxy6DdyAtssn78` |
 | Texto legal de privacidad | Página de privacidad | 6 |
+| **3 reseñas reales** (texto, nombre, ciudad, fecha) | Sección de testimonios | 5.2 |
+| **URL de Instagram** (cuando exista la cuenta) | Footer | 5 |
+| **RNT** | Footer | 5 |
+| **Fotos nuevas** (sesión) | Hero y galería | 5 |
+
+Las filas marcadas con ~~tachado~~ ya están entregadas y no bloquean nada.
+
+---
+
+## 7.bis Acciones del dueño que no son código
+
+Cosas que ningún implementador puede hacer por él y que desbloquean más que varias
+tareas juntas:
+
+| # | Acción | Dónde | Por qué importa |
+| --- | --- | --- | --- |
+| 1 | **Corregir el pin de la ficha** a `4.294732, -73.55911` | business.google.com → Editar perfil → Ubicación | Es lo que usa el botón "Cómo llegar" de Google. Hoy manda al otro lado del río |
+| 2 | **Reportar la carretera de acceso** | Google Maps → menú → Editar el mapa → añadir o corregir carretera | Arreglar el pin no arregla las rutas; esto sí, con el tiempo |
+| 3 | **Completar la ficha**: categoría, horarios, teléfono y **sitio web** | business.google.com | El campo web es tráfico gratis que hoy no se está usando |
+| 4 | **Pedir 3 reseñas** con el enlace directo | `g.page/r/Ce7ktzIIsV-dECE/review` | Desbloquea la tarea de mayor impacto comercial que queda |
+| 5 | **Crear el RNT** | Cámara de Comercio del Meta | Obligatorio en Colombia y argumento de confianza |
+| 6 | **Crear la cuenta de Instagram** | — | Hoy el sitio no tiene ninguna red social enlazada |
+
+> **Sobre el orden:** la acción 1 tarda cinco minutos y la 4 depende de que los huéspedes
+> respondan. Empieza por las dos primeras y por la 4; la 5 tarda semanas de trámite y
+> conviene arrancarla en paralelo.
 | RNT | Footer | 5 |
 | URL de Instagram / Facebook | Footer | 2.7, 5 |
 | Ficha de Google Business Profile | Footer | 5 |
