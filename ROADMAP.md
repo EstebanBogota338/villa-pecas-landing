@@ -4,14 +4,16 @@
 > Cada tarea indica archivos, cambio exacto y criterio de aceptación. Si algo no está aquí,
 > no se inventa: se anota en **§7 Datos pendientes** y se pregunta.
 
-Última actualización: **cierre de la Fase 2, 29/11/2026**. `main` = `d377f2d` y
-**desplegado en GitHub Pages**. Fases 1 y 2 completas y verificadas contra el sitio
-publicado; gate en **48/48**. De la Fase 2 solo queda la tarea 2.3, bloqueada por
-assets del dueño. La 1.5 se retiró y sigue diferida a Fase 3.
+Última actualización: **ronda de redacción del dueño, 29/11/2026**. `main` = `5d22731`
+(`fix/ronda-owner-1` ya mergeada y desplegada) y gate en **48/48**.
 
-**Siguiente: Fase 3 — confianza y prueba social (§5), bloqueada por material real**
-(fotos, reseñas, RNT, ficha de Google). No hay más trabajo de código pendiente que no
-dependa de datos del dueño.
+Fases 1 y 2 están completas salvo **un solo punto**: la tarea **2.3**, que dejó de ser
+"un mapa estático bloqueado por assets" y pasa a ser **"Cómo llegar" con Waze en el
+bloque de contacto**, en sustitución de una foto repetida. Está abierta y tiene una
+decisión pendiente del dueño (§2.3.a).
+
+**Siguiente: Fase 3 — confianza y prueba social (§5)**, bloqueada por material real
+(reseñas, fotos nuevas, RNT, ficha de Google).
 
 Modelo confirmado por el dueño: **casa completa** (exclusiva), con equivalente por
 persona y negociación caso a caso para grupos menores de 22. **Sin mínimo de personas
@@ -36,7 +38,7 @@ listados en **§11**; el historial de ejecución, en **§12**.
 | Modalidad | **Siempre la casa completa**, exclusiva para el grupo. No se alquilan habitaciones sueltas |
 | Grupos de menos de 22 | **Precio negociable**, sin tarifa fija publicada |
 | Temporada baja | Tarifas especiales, se negocian por WhatsApp |
-| Ubicación pública | Restrepo, Meta (límite con Cumaral). La dirección exacta **no se publica** |
+| Ubicación pública | Restrepo, Meta (límite con Cumaral). **Decisión abierta** sobre publicar un pin de Waze exacto: ver §2.3.a |
 | Reseñas | **No hay reseñas reales.** No inventar ni maquetar testimonios |
 | Fotos | **No cambian** en esta etapa (las 15 actuales de `assets/optimizado/`) |
 | Canal de venta | WhatsApp `+57 310 813 7862` (`wa.me/573108137862`) |
@@ -622,40 +624,103 @@ Sitemap: https://estebanbogota338.github.io/villa-pecas-landing/sitemap.xml
 
 ---
 
-### 2.3 Bloque "Dónde estamos" (mapa estático)
+### 2.3 Bloque "Cómo llegar" con Waze (sustituye la foto repetida de contacto)
 
-**Archivos:** `index.html`, `en/index.html`, `style.css`, `assets/mapa.webp`
-**Estado:** ⚠️ **abierta pero bloqueada por assets** — no implementar a medias.
+**Archivos:** `index.html`, `en/index.html`, `style.css`
+**Estado:** ⚠️ **ABIERTA — es la única tarea viva de la Fase 2.** Requiere datos del dueño
+(§7) y una decisión suya (§2.3.a).
+**Origen:** el `.contact-image` de la sección de contacto usa `TurcoGrid.webp`, el **mismo
+archivo** que la tarjeta "Turco" de `#espacios` (líneas ~784 y ~1089 de `index.html`). Es
+una columna entera de pantalla repitiendo una foto de dos centímetros más arriba. Se
+sustituye por información útil.
 
-**Dependencias que debe entregar el dueño:**
+#### 2.3.a Decisión abierta: ¿se publica el pin exacto?
 
-1. Imagen estática del mapa (`assets/mapa.webp`, 1200×800 aprox.).
-2. Coordenadas o enlace de Google Maps.
+Google Maps manda al otro lado del río. La regla vigente (§0) es **no publicar la
+dirección exacta**: se envía por WhatsApp al confirmar. Publicar un pin de Waze exacto
+**invierte esa regla** y obliga a cambiar el FAQ 2. No se hace por inercia.
 
-**Restricción de negocio:** la web **no publica la dirección exacta** (el FAQ lo dice:
-se envía por WhatsApp al confirmar). Por tanto el mapa debe ser **aproximado**
-(municipio de Restrepo / límite con Cumaral), **nunca el pin de la casa**.
-Si el dueño quiere publicar la dirección exacta, hay que cambiar también el FAQ 2.
+| Opción | Ventaja | Coste |
+| --- | --- | --- |
+| **A · Pin exacto en Waze** (recomendada) | Elimina la causa real del problema: la gente deja de llegar perdida | Se publica la ubicación; pierdes el "escríbeme y te digo" como excusa de contacto |
+| B · Pin aproximado (puente del río Caney o entrada de la vereda) | Mantiene la privacidad | No resuelve el extravío: siguen necesitando indicaciones en el tramo final |
+| C · Sin pin, solo indicaciones escritas | Cero exposición | Los móviles mandan; nadie sigue instrucciones de texto en una vía rural |
 
-**Estructura prevista** (con `width`/`height` para no romper CLS):
+**Recomendación:** A. En alquiler vacacional, "no publicamos la ubicación" protege muy
+poco y cuesta llegadas tarde, llamadas de "estoy perdido" y reseñas de una estrella por
+la llegada. Waze permite publicar el punto sin publicar la dirección postal: el pin no
+dice "casa de X en la vereda Y", solo dónde girar.
+
+> ⚠️ **Bloqueante de decisión:** hasta que el dueño confirme A, esta tarea no se
+> implementa. Si confirma B o C, cambia el contenido del panel y **no** cambia el FAQ 2.
+
+#### 2.3.b Contenido del panel (opción A)
+
+Sustituye `.contact-image` por `.contact-location`, misma columna, sin tocar el resto de
+la sección:
 
 ```html
-<section class="location" id="ubicacion" aria-labelledby="location-title">
-    <div class="location-header">
-        <p class="location-eyebrow">UBICACIÓN</p>
-        <h2 id="location-title">DÓNDE ESTAMOS.</h2>
-        <p class="location-text">Restrepo, Meta — en el límite con Cumaral.</p>
-    </div>
-    <figure class="location-map">
-        <img src="assets/mapa.webp" width="1200" height="800" loading="lazy" decoding="async"
-             alt="Mapa de la ubicación de Villa Pecas entre Restrepo y Cumaral, Meta">
-        <figcaption>Te enviamos la ubicación exacta por WhatsApp al confirmar tu reserva.</figcaption>
-    </figure>
-</section>
+<div class="contact-location">
+    <p class="contact-location-eyebrow">CÓMO LLEGAR</p>
+
+    <ul class="contact-route">
+        <li>Desde Villavicencio: <strong>[X] min</strong> por la vía a Restrepo.</li>
+        <li>Referencia: <strong>[puente del río Caney]</strong>.</li>
+        <li>Últimos [Y] m: <strong>[indicación exacta]</strong>.</li>
+    </ul>
+
+    <a class="contact-waze"
+       href="https://waze.com/ul?ll=[LAT]%2C[LNG]&navigate=yes&zoom=17"
+       target="_blank" rel="noopener" data-cta="contacto-waze">
+        Abrir en Waze <span aria-hidden="true">→</span>
+    </a>
+
+    <p class="contact-route-note">
+        Usa Waze, no Google Maps: el mapa de Google cruza el río por un paso que no
+        existe y te deja en la otra orilla.
+    </p>
+
+    <p class="contact-route-pluscode">
+        Plus Code: <code>[XXXXXXXX+XX]</code>
+    </p>
+</div>
 ```
 
-**Criterio:** sin el asset, la tarea no se toca. Con el asset: imagen ≤ 120 KB,
-`loading="lazy"`, `alt` descriptivo y texto alternativo claro para quien no ve el mapa.
+Reglas técnicas:
+
+- **Nada de `<iframe>` de Google Maps.** Cargaría cookies y peticiones de terceros, y la
+  Fase 2 acaba de dejar inactivo el aviso de consentimiento precisamente porque no hay
+  nada que consentir. Un enlace no rastrea.
+- El enlace de Waze se abre en pestaña nueva con `rel="noopener"` y lleva `data-cta`
+  propio para poder medirlo cuando exista GA4.
+- El **Plus Code** va en texto seleccionable: funciona en Google Maps y en Waze, se puede
+  copiar, dictar por teléfono y va en un folleto o en un QR. Es el dato más barato y más
+  resistente que puede publicar.
+- En móvil el panel ocupa menos que la foto (320 px), así que la sección se acorta: es
+  ganancia, no pérdida.
+- Contraste AA sobre `--green-dark`; botón con área táctil ≥ 44 px.
+
+#### 2.3.c Si se elige A, el FAQ 2 cambia
+
+Hoy dice que la ubicación exacta se envía por WhatsApp. Debe pasar a algo así:
+
+> Estamos en el límite entre Restrepo y Cumaral. En la sección de contacto tienes el botón
+> de Waze y el Plus Code. **No uses Google Maps para el tramo final**: te manda al otro
+> lado del río. Si te pierdes, escríbenos y te guiamos.
+
+Ese aviso, además de útil, es una señal de que quien gestiona la casa conoce el terreno.
+
+#### 2.3.d Datos que debe entregar el dueño (§7)
+
+1. Enlace o coordenadas de Waze del punto exacto (o del aproximado, si elige B).
+2. Minutos reales desde Villavicencio y desde Restrepo.
+3. Referencia del tramo final (puente, entrada, reja, color).
+4. Plus Code del punto.
+
+**Criterio de aceptación:** la foto repetida desaparece; el panel se lee a 360 px sin
+desbordar; el enlace de Waze abre la app en móvil; el Plus Code se puede seleccionar; el
+FAQ 2 es coherente con la opción elegida; gate en 48/48.
+
 
 ---
 
@@ -875,6 +940,10 @@ Bloquean texto que **no debe escribirse** hasta tenerlos:
 | Política de eventos: aforo máximo, hora de música, cargo por invitados externos | FAQ 6 y Condiciones | 1.6.b, 1.5 |
 | Distancia y tiempo a Villavicencio / Bogotá / aeropuerto | Hero o "Dónde estamos" | 1.4, 2.3 |
 | Coordenadas aproximadas | Mapa estático | 2.3 |
+| Enlace o coordenadas de **Waze** (pin exacto o aproximado) | Panel "Cómo llegar" | 2.3 |
+| Plus Code del punto | Panel "Cómo llegar" | 2.3 |
+| Minutos reales desde Villavicencio y desde Restrepo | Panel "Cómo llegar" | 2.3 |
+| Referencia del tramo final (puente, entrada, reja) | Panel "Cómo llegar" | 2.3 |
 | Imagen del mapa | Mapa estático | 2.3 |
 | ID de medición GA4 | `js/analytics.js` | 6, 2.6 |
 | Texto legal de privacidad | Página de privacidad | 6 |
@@ -954,13 +1023,20 @@ Reglas:
 
 1.2 → 1.1 → 1.4 → 1.6 → 1.3 → 1.7, y 1.5 retirada. Publicada en `main` y desplegada.
 
-### Fase 2 — ✅ hecha (salvo 2.3)
+### Fase 2 — ✅ hecha salvo 2.3, que ahora es la tarea viva
 
 2.6 → 2.7 → 2.1 → 2.2 → 2.4 → 2.5, en ese orden. Publicada en `main` (`d377f2d`) y
 desplegada. La 2.4 necesitó una segunda pasada (`1ab2432`) porque la primera versión no
-cumplía el criterio de legibilidad. La 2.3 sigue bloqueada.
+cumplía el criterio de legibilidad.
 
-### Fase 3 — siguiente, pero bloqueada por datos del dueño
+**2.3 es lo siguiente que hay que hacer**, y el orden es:
+
+1. El dueño confirma la opción **A / B / C** de §2.3.a. Sin eso no se empieza.
+2. El dueño entrega los cuatro datos de §2.3.d.
+3. Se implementa el panel y, si es la opción A, se reescribe el FAQ 2 (§2.3.c).
+4. `python scripts/verify.py` en 48/48 y revisión visual a 360 px.
+
+### Fase 3 — después, bloqueada por datos del dueño
 
 No hay tareas de código que se puedan ejecutar ya: reseñas, fotos nuevas, RNT, ficha de
 Google, Instagram y la página de privacidad dependen de material que solo puede entregar
@@ -1085,6 +1161,34 @@ Resumen de lo que se corrigió y se añadió, para que el dueño pueda auditar e
    sobre el fondo real (5,96:1 / 7,54:1 / 7,21:1).
 3. **Lección repetida:** una tarea de imagen o tipografía no se cierra porque el código
    sea correcto, se cierra cuando alguien la mira al tamaño al que se va a usar.
+
+### Ronda de redacción del dueño — desplegada (29/11/2026, `5d22731`)
+
+Rama `fix/ronda-owner-1`. Gate en 48/48 después de todos los cambios.
+
+| Commit | Qué cambió |
+| --- | --- |
+| `f4eab3d` | Hero con foto de fachada (`Hero.webp` reemplazada, mismo nombre) y encuadre móvil |
+| `5c846a0` | El "22" del eyebrow crece y pesa más |
+| `286e336` | **Retira las FAQ de agua caliente y de limpieza** (de 7 a 5) |
+| `eede242` | Redacción comercial de las seis tarjetas del grid |
+| `a1a1ad5` | "Nosotros" cuenta la casa entera |
+| `e16d300` | **La banda deja de anunciarse como "temporada alta"** (eyebrow → `TARIFA`) |
+| `01fc438` | **"Villa" como sustantivo pasa a "casa campestre"** (el negocio sigue siendo Villa Pecas) |
+| `006dfb9` | Las fotos de las tarjetas dejan de recortarse |
+| `cd6aacf` | El velo del hero pasa a banda lateral |
+
+**Consecuencias para este documento:**
+
+- Donde el roadmap dice "villa" como sustantivo, el sitio dice ahora "casa campestre".
+  El nombre del negocio y los `id` no cambian.
+- La tarifa ya no se presenta como "de temporada alta": es **la tarifa**. La negociación
+  de temporada baja sigue existiendo en el texto, pero sin etiquetar la banda.
+- El FAQ tiene **5 preguntas**, no 7. El `FAQPage` del JSON-LD se ajustó al mismo número.
+- Se añadió `img/` a `exclude` de `_config.yml`: las fotos originales pesan varios MB y no
+  deben publicarse.
+- `scripts/verify.py` cambió la cadena del *claim* inglés (`A whole house with pool`), que
+  es correcto: el cambio de vocabulario es deliberado.
 
 ### Fase 3 — pendiente
 
