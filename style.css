@@ -2107,7 +2107,11 @@ input:focus-visible,
 }
 
 /* El letter-spacing del eyebrow separa los digitos: "22" se leia "2 2". */
+/* El "22" es el dato que decide la reserva: se lee mas grande que el resto
+   del eyebrow y con mas peso, sin romper la linea. */
 .hero-eyebrow-figure {
+    font-size: 1.55em;
+    font-weight: 600;
     letter-spacing: 0.05em;
 }
 
