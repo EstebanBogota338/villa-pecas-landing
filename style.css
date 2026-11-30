@@ -17,10 +17,10 @@
     --navbar-bg: rgba(49, 90, 70, 0.90);
     --overlay: linear-gradient(
         180deg,
-        rgba(17, 29, 22, 0.65) 0%,
-        rgba(17, 29, 22, 0.42) 30%,
-        rgba(17, 29, 22, 0.55) 60%,
-        rgba(17, 29, 22, 0.88) 100%
+        rgba(17, 29, 22, 0.40) 0%,
+        rgba(17, 29, 22, 0.10) 30%,
+        rgba(17, 29, 22, 0.18) 60%,
+        rgba(17, 29, 22, 0.68) 100%
     );
     --font-display: "Cormorant Garamond", serif;
     --font-body: "Montserrat", sans-serif;
@@ -251,10 +251,21 @@ body {
     background-position: center;
 }
 
+/* El velo tiene dos capas: el degradado general, suave, y un foco eliptico
+   detras del bloque de texto, que es donde el blanco necesita contraste.
+   Oscurecer la foto entera para que se lea el titular era lo que la dejaba
+   apagada. */
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: var(--overlay);
+    background:
+        radial-gradient(
+            ellipse 86% 62% at 50% 48%,
+            rgba(17, 29, 22, 0.72) 0%,
+            rgba(17, 29, 22, 0.52) 58%,
+            rgba(17, 29, 22, 0) 88%
+        ),
+        var(--overlay);
 }
 
 .hero-content {
@@ -2180,4 +2191,12 @@ input:focus-visible,
     color: var(--cream);
     font-size: 1.4rem;
     cursor: pointer;
+}
+
+/* En vertical el recorte solo ve el 30 % del ancho de la foto. Se centra en la
+   fachada, que es lo que vende la casa, y deja entrar el arranque de la piscina. */
+@media (max-width: 700px) {
+    .hero-background {
+        background-position: 40% center;
+    }
 }
