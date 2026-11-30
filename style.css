@@ -241,7 +241,7 @@ body {
     min-height: 88vh;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     overflow: hidden;
 }
 
@@ -257,25 +257,27 @@ body {
    detras del bloque de texto, que es donde el blanco necesita contraste.
    Oscurecer la foto entera para que se lea el titular era lo que la dejaba
    apagada. */
+/* El velo se retira por decision del dueño: la foto manda y no lleva filtro
+   encima. La legibilidad la sostiene la sombra del texto. */
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: var(--overlay);
+    background: none;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    /* Bloque estrecho y a la izquierda: cabe entero dentro de la zona velada. */
-    width: min(560px, 84%);
-    margin-left: 7%;
-    margin-top: 48px;
-    text-align: left;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 30px rgba(0, 0, 0, 0.45);
+    width: min(900px, 90%);
+    text-align: center;
+    margin-top: 80px;
+    /* Sin velo, la sombra es lo unico que separa el texto del fondo: un nucleo
+       corto y denso para el filo de las letras y un halo amplio para el bloque. */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.55),
+                 0 12px 40px rgba(0, 0, 0, 0.55);
 }
 
 .hero-symbol {
-    display: none;           /* pertenecia a la composicion centrada */
     color: var(--gold);
     font-size: 2.5rem;
     margin-bottom: 1rem;
@@ -2174,38 +2176,8 @@ input:focus-visible,
     }
 }
 
-/* En vertical el texto ocupa casi todo el ancho, asi que la banda pasa a
-   vertical: el velo se concentra abajo y la fachada respira arriba. */
-@media (max-width: 700px) {
-    .hero-content {
-        width: 88%;
-        margin-left: 6%;
-    }
-
-    /* 45 caracteres con 1,5 px de tracking no caben en 343 px: se aprieta. */
-    .hero-eyebrow {
-        letter-spacing: 1px;
-    }
-
-    .hero-overlay {
-        background: linear-gradient(
-            180deg,
-            rgba(17, 29, 22, 0.48) 0%,
-            rgba(17, 29, 22, 0.52) 26%,
-            rgba(17, 29, 22, 0.64) 62%,
-            rgba(17, 29, 22, 0.84) 100%
-        );
-    }
-}
 
 /* Con el bloque estrecho, el eyebrow no cabe en una linea al tamano base. */
-@media (min-width: 701px) {
-    .hero-eyebrow {
-        font-size: 0.95rem;
-        letter-spacing: 3px;
-    }
-}
-
 /* ==========================================================
    CONTACTO: COMO LLEGAR
    Sustituye la foto que repetia la tarjeta del turco.
