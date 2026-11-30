@@ -1028,10 +1028,25 @@ Acciones del dueño (no son código, ver §7.bis):
 > 1. **Pedirle al mismo huésped que te lo mande por WhatsApp** con permiso para publicarlo.
 >    Las palabras son suyas igual, pero ahora te las cede a ti y son tu contenido. Es el
 >    camino recomendado.
-> 2. **Enlazar a Google**: un botón "Ver las reseñas en Google" que abre la ficha. Siempre
->    permitido y además lleva tráfico a la ficha, que es donde quieres que reseñen.
-> 3. **Places API** con widget oficial: legal, pero mete peticiones de Google en la página
->    y cobra cuota. No vale la pena para tres reseñas.
+> 2. **Enlazar a Google** y mostrar la nota como dato ("4,8 · 12 reseñas en Google"), sin
+>    reproducir el texto de nadie. Ver los tres niveles abajo.
+
+#### Los tres niveles de llevar reseñas de Google al sitio
+
+| Nivel | Qué es | Coste | Decisión |
+| --- | --- | --- | --- |
+| **0 · Sello con enlace** | "4,8 · 12 reseñas en Google ↗" apuntando a la ficha. Es un hecho sobre el negocio y un enlace, no contenido copiado | Gratis, cero dependencias | ✅ **Aprobado** (30/11/2026) |
+| **1 · Testimonios propios** | El huésped manda el mismo comentario por WhatsApp con permiso. Texto visible, sin JSON-LD | Gratis | ✅ Aprobado, condicionado a material |
+| **2 · Sincronización automática** | Places API o widget de pago (Elfsight, Trustindex…) | Cuota mensual o clave de API expuesta; script e iframe de terceros; cookies; y como mucho devuelve 5 reseñas | ❌ **Descartado** |
+
+> **Por qué se descarta el nivel 2.** Sería, de golpe, la pieza más pesada y más frágil de
+> toda la web —para mostrar tres comentarios— y reabriría el frente de consentimiento que
+> la Fase 2 acaba de cerrar. Además, una clave de API en un sitio estático es pública y la
+> factura es del dueño. Si algún día hay 40 reseñas y un dominio propio, se replantea.
+>
+> **Y lo importante:** las reseñas de Google no necesitan estar en la web para trabajar.
+> Su valor es salir con estrellas en Google cuando alguien busca "casa campestre Restrepo".
+> Eso ya lo hacen sin tocar el sitio.
 
 - ⚠️ **Nada de `AggregateRating` con reseñas propias.** Google no admite marcado de
   valoración agregada con opiniones que la empresa recoge sobre sí misma: se ignora o se
@@ -1041,6 +1056,19 @@ Acciones del dueño (no son código, ver §7.bis):
 - **Alternativa mientras no existan:** capturas de conversaciones de WhatsApp con permiso
   del huésped (nombre tapado) **no** sustituyen una reseña, pero sí se pueden publicar
   como "lo que nos escriben" si el dueño lo autoriza.
+
+### 5.3 Tareas de código de la Fase 3
+
+| # | Tarea | Estado | Depende de |
+| --- | --- | --- | --- |
+| 3.1 | Unificar municipio y `addressLocality` a Cumaral | Ejecutable ya | — |
+| 3.2 | Sello de reseñas de Google con enlace (nivel 0) | Ejecutable cuando haya reseñas | Nota y número reales de la ficha |
+| 3.3 | Sección de testimonios (§5.2, nivel 1) | 🔒 condicionada | 3 reseñas con permiso escrito |
+| 3.4 | Retoque de matrículas en `ParqGal` / `ParqGrid` | Ejecutable ya | — |
+
+> **Sobre el sello (3.2):** los números los da la ficha y **se quedan viejos**. Regla de
+> mantenimiento: revisarlos cada tres meses o cuando cambien de forma visible. El markup va
+> con un comentario que dice de dónde salen para que nadie los invente.
 
 - [ ] 🔒 **Fotos nuevas**: atardecer de la piscina, exterior/fachada, grupo real.
       **Requiere:** sesión de fotos. Mientras no existan, el sitio usa las 15 actuales.
