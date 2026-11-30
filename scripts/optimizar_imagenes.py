@@ -110,7 +110,10 @@ GRUPOS = [
         # compresion sin que se note.
         calidad=80,
         target_kb=200,
-        archivos=["Hero.webp"],
+        # La foto de portada vigente es Hero.jpg (la fachada). Hero.webp es el
+        # original de la toma anterior y se conserva como archivo, pero ya no
+        # se publica.
+        archivos=["Hero.jpg"],
     ),
     Grupo(
         nombre="naturaleza",
@@ -263,18 +266,12 @@ def procesar(grupo: Grupo, nombre: str) -> Resultado:
 # --------------------------------------------------------------------------
 
 def generar_og() -> tuple[int, int]:
-    """Recorte 1200x630 del hero optimizado. JPEG: lo aceptan todas las redes."""
-    hero = os.path.join(OUT_DIR, "Hero.webp")
-    im = Image.open(hero).convert("RGB")
+    """La og:image la compone scripts/generar_og_image.py.
 
-    escala = max(OG_SIZE[0] / im.width, OG_SIZE[1] / im.height)
-    w, h = round(im.width * escala), round(im.height * escala)
-    im = im.resize((w, h), Image.Resampling.LANCZOS)
-
-    x, y = (w - OG_SIZE[0]) // 2, (h - OG_SIZE[1]) // 2
-    im = im.crop((x, y, x + OG_SIZE[0], y + OG_SIZE[1]))
-
-    im.save(OG_IMAGE, "JPEG", quality=88, optimize=True, progressive=True)
+    Antes se recortaba aqui el hero, sin logo ni tarifa. Al existir dos
+    scripts escribiendo el mismo archivo, ejecutar este revertia la imagen
+    con marca sin avisar: ahora solo la escribe el otro.
+    """
     return OG_SIZE
 
 

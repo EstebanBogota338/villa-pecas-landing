@@ -10,3 +10,6 @@ exclude:
   - ROADMAP.md
   - README.md
   - scripts/
+  # Material de origen sin optimizar (varios MB por foto). El sitio solo
+  # consume assets/optimizado/, asi que img/ no debe publicarse.
+  - img/
