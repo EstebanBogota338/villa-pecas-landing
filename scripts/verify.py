@@ -155,7 +155,9 @@ def main() -> int:
               f"{rel}: FAQ HTML/JSON-LD — discrepancias: {desajustes}")
 
         # ---------------------------------------------------- hero (jerarquía)
-        claim = "Casa entera con piscina" if lang == "es" else "A whole villa with pool"
+        # El dueño cambio "villa" por "casa" en el claim: la casa es una casa
+        # campestre, no una villa, aunque el negocio se siga llamando Villa Pecas.
+        claim = "Casa entera con piscina" if lang == "es" else "A whole house with pool"
         check(claim.lower() in src.lower(), "1.4", f"{rel}: el claim del hero no está actualizado")
 
         # ------------------------------------------------------- condiciones
