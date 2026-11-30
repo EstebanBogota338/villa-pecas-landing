@@ -9,8 +9,11 @@
 
 Fases 1 y 2 están completas salvo **un solo punto**: la tarea **2.3**, que dejó de ser
 "un mapa estático bloqueado por assets" y pasa a ser **"Cómo llegar" con Waze en el
-bloque de contacto**, en sustitución de una foto repetida. Está abierta y tiene una
-decisión pendiente del dueño (§2.3.a).
+bloque de contacto**, en sustitución de una foto repetida.
+
+**La decisión ya está tomada** (29/11/2026): se publica el punto exacto
+`4.294732, -73.55911` (Plus Code `67P87CVR+V9`) y la regla de §0 cambió en consecuencia.
+Falta elegir el mecanismo del mapa (§2.3.c), recibir dos datos (§2.3.e) e implementar.
 
 **Siguiente: Fase 3 — confianza y prueba social (§5)**, bloqueada por material real
 (reseñas, fotos nuevas, RNT, ficha de Google).
@@ -38,7 +41,7 @@ listados en **§11**; el historial de ejecución, en **§12**.
 | Modalidad | **Siempre la casa completa**, exclusiva para el grupo. No se alquilan habitaciones sueltas |
 | Grupos de menos de 22 | **Precio negociable**, sin tarifa fija publicada |
 | Temporada baja | Tarifas especiales, se negocian por WhatsApp |
-| Ubicación pública | Restrepo, Meta (límite con Cumaral). **Decisión abierta** sobre publicar un pin de Waze exacto: ver §2.3.a |
+| Ubicación pública | **Se publica el punto exacto**: `4.294732, -73.55911` · Plus Code `67P87CVR+V9`. Autorizado por el dueño el 29/11/2026 (§2.3.a) |
 | Reseñas | **No hay reseñas reales.** No inventar ni maquetar testimonios |
 | Fotos | **No cambian** en esta etapa (las 15 actuales de `assets/optimizado/`) |
 | Canal de venta | WhatsApp `+57 310 813 7862` (`wa.me/573108137862`) |
@@ -626,35 +629,40 @@ Sitemap: https://estebanbogota338.github.io/villa-pecas-landing/sitemap.xml
 
 ### 2.3 Bloque "Cómo llegar" con Waze (sustituye la foto repetida de contacto)
 
-**Archivos:** `index.html`, `en/index.html`, `style.css`
-**Estado:** ⚠️ **ABIERTA — es la única tarea viva de la Fase 2.** Requiere datos del dueño
-(§7) y una decisión suya (§2.3.a).
+**Archivos:** `index.html`, `en/index.html`, `style.css` (+ `assets/mapa.webp` si se elige
+imagen estática)
+**Estado:** ⚠️ **ABIERTA — es la única tarea viva de la Fase 2.** Los datos ya están; falta
+elegir el mecanismo del mapa (§2.3.c) e implementar.
 **Origen:** el `.contact-image` de la sección de contacto usa `TurcoGrid.webp`, el **mismo
 archivo** que la tarjeta "Turco" de `#espacios` (líneas ~784 y ~1089 de `index.html`). Es
 una columna entera de pantalla repitiendo una foto de dos centímetros más arriba. Se
 sustituye por información útil.
 
-#### 2.3.a Decisión abierta: ¿se publica el pin exacto?
+#### 2.3.a Decisión tomada: se publica el pin exacto
 
-Google Maps manda al otro lado del río. La regla vigente (§0) es **no publicar la
-dirección exacta**: se envía por WhatsApp al confirmar. Publicar un pin de Waze exacto
-**invierte esa regla** y obliga a cambiar el FAQ 2. No se hace por inercia.
+**El dueño autorizó explícitamente el 29/11/2026 invertir la regla de §0.** Antes la
+dirección exacta se enviaba por WhatsApp al confirmar; ahora se publica el punto, porque
+el problema real —gente que acaba al otro lado del río siguiendo Google Maps— cuesta más
+que la privacidad que protegía. La opción A queda aprobada; B y C se descartan.
 
-| Opción | Ventaja | Coste |
-| --- | --- | --- |
-| **A · Pin exacto en Waze** (recomendada) | Elimina la causa real del problema: la gente deja de llegar perdida | Se publica la ubicación; pierdes el "escríbeme y te digo" como excusa de contacto |
-| B · Pin aproximado (puente del río Caney o entrada de la vereda) | Mantiene la privacidad | No resuelve el extravío: siguen necesitando indicaciones en el tramo final |
-| C · Sin pin, solo indicaciones escritas | Cero exposición | Los móviles mandan; nadie sigue instrucciones de texto en una vía rural |
+Datos confirmados por el dueño:
 
-**Recomendación:** A. En alquiler vacacional, "no publicamos la ubicación" protege muy
-poco y cuesta llegadas tarde, llamadas de "estoy perdido" y reseñas de una estrella por
-la llegada. Waze permite publicar el punto sin publicar la dirección postal: el pin no
-dice "casa de X en la vereda Y", solo dónde girar.
+| Dato | Valor |
+| --- | --- |
+| Coordenadas | `4.294732, -73.55911` |
+| Plus Code | `67P87CVR+V9` |
+| Enlace de Waze | `https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes` |
+| Referencia visual | hay carteles alrededor del acceso |
 
-> ⚠️ **Bloqueante de decisión:** hasta que el dueño confirme A, esta tarea no se
-> implementa. Si confirma B o C, cambia el contenido del panel y **no** cambia el FAQ 2.
+> ⚠️ **Verificar el municipio antes de publicar.** OpenStreetMap sitúa ese punto en
+> **Cumaral**, no en Restrepo (`display_name: "Cumaral, Piedemonte, Meta, 501031"`). Puede
+> ser correcto —está a unos 3,7 km del casco urbano de Restrepo, así que "límite entre
+> Restrepo y Cumaral" encaja— pero conviene confirmarlo, por dos motivos: el nombre que se
+> guarde en Waze y el SEO local. **Si el destino guardado en Waze se llama "Restrepo",
+> más de uno se detendrá 4 km antes.** Recomendación: guardar el destino como
+> "Villa Pecas – vía Restrepo/Cumaral" y no como el nombre de un municipio.
 
-#### 2.3.b Contenido del panel (opción A)
+#### 2.3.b Contenido del panel
 
 Sustituye `.contact-image` por `.contact-location`, misma columna, sin tocar el resto de
 la sección:
@@ -665,12 +673,12 @@ la sección:
 
     <ul class="contact-route">
         <li>Desde Villavicencio: <strong>[X] min</strong> por la vía a Restrepo.</li>
-        <li>Referencia: <strong>[puente del río Caney]</strong>.</li>
+        <li>Referencia: <strong>[carteles / puente / entrada]</strong>.</li>
         <li>Últimos [Y] m: <strong>[indicación exacta]</strong>.</li>
     </ul>
 
     <a class="contact-waze"
-       href="https://waze.com/ul?ll=[LAT]%2C[LNG]&navigate=yes&zoom=17"
+       href="https://waze.com/ul?ll=4.294732%2C-73.55911&navigate=yes"
        target="_blank" rel="noopener" data-cta="contacto-waze">
         Abrir en Waze <span aria-hidden="true">→</span>
     </a>
@@ -681,7 +689,7 @@ la sección:
     </p>
 
     <p class="contact-route-pluscode">
-        Plus Code: <code>[XXXXXXXX+XX]</code>
+        Plus Code: <code>67P87CVR+V9</code>
     </p>
 </div>
 ```
@@ -700,26 +708,56 @@ Reglas técnicas:
   ganancia, no pérdida.
 - Contraste AA sobre `--green-dark`; botón con área táctil ≥ 44 px.
 
-#### 2.3.c Si se elige A, el FAQ 2 cambia
+#### 2.3.c El mapa: iframe de Waze o imagen estática
 
-Hoy dice que la ubicación exacta se envía por WhatsApp. Debe pasar a algo así:
+El dueño pidió un mapa incrustado "similar a una captura de mapa". Hay dos formas y no
+cuestan lo mismo:
 
-> Estamos en el límite entre Restrepo y Cumaral. En la sección de contacto tienes el botón
-> de Waze y el Plus Code. **No uses Google Maps para el tramo final**: te manda al otro
-> lado del río. Si te pierdes, escríbenos y te guiamos.
+| Mecanismo | Peso | Cookies de terceros | Riesgo |
+| --- | --- | --- | --- |
+| **A · Imagen estática enlazada a Waze** (recomendada) | ~40-80 KB, una sola petición | Ninguna | Ninguno; no rompe CLS ni el consentimiento |
+| B · `iframe` de Waze (`embed.waze.com/iframe?zoom=16&lat=4.294732&lon=-73.55911`) | Cientos de KB de JS + teselas | Sí, waze.com | Reabre el frente del consentimiento que la 2.6 acaba de cerrar |
+
+**Recomendación: A.** El objetivo del bloque no es que el huésped explore el mapa, es que
+llegue. El 90 % va a tocar el botón y saltar a la app; la imagen da el mismo contexto y
+cuesta una fracción. Y una imagen con `width`/`height` y `alt` no da problemas de CLS ni
+de accesibilidad, mientras que un `iframe` es una caja opaca para un lector de pantalla.
+
+La imagen debe ser un mapa **del punto exacto** con los accesos visibles, no una captura
+de ciudad: lo que el huésped necesita reconocer es el cruce, no el departamento. Se
+genera una vez desde Waze/OSM y se guarda en `assets/optimizado/mapa.webp` (≤ 80 KB).
+
+**Si el dueño insiste en el `iframe`** (decisión suya, no del implementador), condiciones
+mínimas: `title` descriptivo, `loading="lazy"`, dimensiones fijas en el contenedor para no
+romper CLS, `referrerpolicy="no-referrer"`, y el enlace de Waze **siempre** visible debajo
+porque dentro del `iframe` no se puede garantizar el salto a la app. Además habría que
+revisar la política de consentimiento antes de publicarlo.
+
+#### 2.3.d FAQ 2: el aviso de Google Maps
+
+La decisión A ya está tomada, así que el FAQ 2 se reescribe. Hoy dice que la ubicación
+exacta se envía por WhatsApp. Debe pasar a:
+
+> Estamos en el límite entre Restrepo y Cumaral, sobre la vía que une los dos municipios.
+> En la sección de contacto tienes el botón de Waze y el Plus Code. **No uses Google Maps
+> para el tramo final**: te manda al otro lado del río. Si te pierdes, escríbenos y te
+> guiamos.
 
 Ese aviso, además de útil, es una señal de que quien gestiona la casa conoce el terreno.
 
-#### 2.3.d Datos que debe entregar el dueño (§7)
+#### 2.3.e Lo que falta del dueño
 
-1. Enlace o coordenadas de Waze del punto exacto (o del aproximado, si elige B).
-2. Minutos reales desde Villavicencio y desde Restrepo.
-3. Referencia del tramo final (puente, entrada, reja, color).
-4. Plus Code del punto.
+Ya entregado: coordenadas y Plus Code. **Pendiente:**
+
+1. **Minutos reales** desde Villavicencio y desde Restrepo (no estimados).
+2. **Qué dicen los carteles** del acceso, o la referencia exacta del tramo final: es la
+   frase que salva al que llega de noche.
+3. **Confirmar el municipio** (ver el aviso de §2.3.a).
 
 **Criterio de aceptación:** la foto repetida desaparece; el panel se lee a 360 px sin
-desbordar; el enlace de Waze abre la app en móvil; el Plus Code se puede seleccionar; el
-FAQ 2 es coherente con la opción elegida; gate en 48/48.
+desbordar; el enlace de Waze abre la app en móvil; el Plus Code se puede seleccionar; los
+diez dígitos de las coordenadas no aparecen en pantalla (solo en el `href` y en el Plus
+Code); el FAQ 2 es coherente con la decisión A; gate en 48/48.
 
 
 ---
@@ -938,12 +976,13 @@ Bloquean texto que **no debe escribirse** hasta tenerlos:
 | Mascotas (sí/no, condiciones) | Condiciones de reserva | 1.5 (ampliación) |
 | Normas de ruido / hora de silencio | Condiciones de reserva | 1.5 (ampliación) |
 | Política de eventos: aforo máximo, hora de música, cargo por invitados externos | FAQ 6 y Condiciones | 1.6.b, 1.5 |
-| Distancia y tiempo a Villavicencio / Bogotá / aeropuerto | Hero o "Dónde estamos" | 1.4, 2.3 |
-| Coordenadas aproximadas | Mapa estático | 2.3 |
-| Enlace o coordenadas de **Waze** (pin exacto o aproximado) | Panel "Cómo llegar" | 2.3 |
-| Plus Code del punto | Panel "Cómo llegar" | 2.3 |
-| Minutos reales desde Villavicencio y desde Restrepo | Panel "Cómo llegar" | 2.3 |
-| Referencia del tramo final (puente, entrada, reja) | Panel "Cómo llegar" | 2.3 |
+| Distancia y tiempo a Villavicencio / Bogotá / aeropuerto | Hero o panel "Cómo llegar" | 1.4, 2.3 |
+| ~~Coordenadas del punto~~ | — | ✅ `4.294732, -73.55911` (29/11/2026) |
+| ~~Plus Code~~ | Panel "Cómo llegar" | ✅ `67P87CVR+V9` |
+| ~~Enlace de Waze~~ | Panel "Cómo llegar" | ✅ derivado de las coordenadas |
+| **Minutos reales** desde Villavicencio y desde Restrepo | Panel "Cómo llegar" | 2.3 |
+| **Qué dicen los carteles** del acceso / referencia del tramo final | Panel "Cómo llegar" | 2.3 |
+| **Municipio real** del punto (OSM dice Cumaral) | Panel y SEO local | 2.3 |
 | Imagen del mapa | Mapa estático | 2.3 |
 | ID de medición GA4 | `js/analytics.js` | 6, 2.6 |
 | Texto legal de privacidad | Página de privacidad | 6 |
@@ -1189,6 +1228,17 @@ Rama `fix/ronda-owner-1`. Gate en 48/48 después de todos los cambios.
   deben publicarse.
 - `scripts/verify.py` cambió la cadena del *claim* inglés (`A whole house with pool`), que
   es correcto: el cambio de vocabulario es deliberado.
+
+### Decisiones del dueño — 29/11/2026
+
+- **Se publica la ubicación exacta.** Coordenadas `4.294732, -73.55911`, Plus Code
+  `67P87CVR+V9`. Autorización explícita para invertir la regla de §0 que mantenía la
+  dirección fuera del sitio. Motivo: Google Maps manda a los huéspedes al otro lado del
+  río y el coste de las llegadas perdidas supera el de publicar el punto.
+- **Se añade el aviso de Google Maps en el FAQ 2** (§2.3.d): "no uses Maps para el tramo
+  final".
+- **Mecanismo del mapa pendiente** de elegir entre imagen estática enlazada a Waze
+  (recomendada) o `iframe` de Waze (§2.3.c).
 
 ### Fase 3 — pendiente
 
